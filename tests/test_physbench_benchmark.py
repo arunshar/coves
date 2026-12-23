@@ -1,5 +1,6 @@
 """Tests for the entry point that others use to run the benchmark."""
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -88,6 +89,47 @@ def test_command_line_takes_a_detector_of_your_own(files, capsys):
     rows = B.main([*args, "test_physbench_benchmark:constant", "--out", str(d / "own.json")])
     assert all(r["auc"]["detector"] == [0.5] and r["found"]["detector"] == [0.0] for r in rows)
     saved = (d / "own.json").read_text()
-    assert json.loads(saved) == rows and "99900" not in saved
+    record = json.loads(saved)
+    assert record["rows"] == rows and record["version"] == B.VERSION and "99900" not in saved
+    assert record["args"]["detector"] == "test_physbench_benchmark:constant" and record["args"]["n_test"] == 30
     assert "new abrupt shapes" in capsys.readouterr().out
     B.main([*args, "logistic", "--training-set", "abrupt"])
+
+
+def test_mistakes_are_named_before_the_run(files, capsys, tmp_path):
+    _, a, b = files
+    args = ["--development", a, "--test", b, "--n-train", "40", "--n-test", "30", "--seeds", "20"]
+    taken = tmp_path / "taken.json"
+    taken.write_text("{}")
+    for extra, message in ((["--out", str(taken)], "new file in an existing folder"),
+                           (["--out", str(tmp_path / "no" / "x.json")], "new file in an existing folder"),
+                           (["--budgets", "0"], "above 0"), (["--detector", "tres"], "unknown detector 'tres'")):
+        with pytest.raises(SystemExit):
+            B.main([*args, *extra])
+        assert message in capsys.readouterr().err
+    assert taken.read_text() == "{}"
+    bench = B.Benchmark([a], b, 40, 30)
+    with pytest.raises(TypeError, match="must return a function"):
+        bench.evaluate(lambda x, y, seed: None, seeds=(20,))
+    with pytest.raises(ValueError, match=r"got shape \(30, 1\), expected \(30,\)"):
+        bench.evaluate(lambda x, y, seed: lambda w: np.zeros((len(w), 1)), seeds=(20,))
+
+
+def test_the_example_of_the_readme_runs(files):
+    readme = (Path(B.__file__).parents[2] / "README.md").read_text()
+    if "def fit(x, y, seed):" not in readme:                   # the working copy keeps the text among the release files
+        readme = (Path(B.__file__).parents[2] / "scripts" / "release_files" / "README.md").read_text()
+    code = next(c for c in readme.split("```python\n")[1:] if "def fit" in c).split("```")[0]
+    space: dict = {}
+    exec(code, space)
+    _, a, b = files
+    rows = B.Benchmark([a], b, 40, 30).evaluate(space["fit"], seeds=(20,))
+    assert len(rows) == 5 and all(0 <= r["auc"]["detector"][0] <= 1 for r in rows)
+
+
+def test_ranks_and_public_identifiers_cannot_be_mixed(files, tmp_path):
+    _, a, b = files
+    with np.load(b) as d:
+        np.savez(tmp_path / "ranks.npz", windows=d["windows"], mmsi=np.arange(len(d["windows"])))
+    with pytest.raises(ValueError, match="files of one kind"):
+        B.Benchmark([a], str(tmp_path / "ranks.npz"), 40, 30)

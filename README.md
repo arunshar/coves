@@ -7,6 +7,8 @@ This is the code release for the paper "Benchmarking AIS Spoof Detection on Inje
 You need Python 3.12 or later. These commands run the tests and rebuild the result tables and every result number with three decimals from the saved run records. They take a few minutes on a laptop.
 
 ```bash
+git clone https://github.com/arunshar/coves
+cd coves
 pip install -r requirements.txt
 export PYTHONPATH=.
 python -m pytest -q
@@ -18,14 +20,17 @@ The last command should report one difference. `fig_example.dat` holds the examp
 
 ## Evaluate your own detector
 
-First get the curated files. Download `coves-data.zip` (112 MB) and unpack it in the folder that holds `coves`:
+First get the curated files. Run these commands in the top folder of the repository. They download `coves-data.zip` (112 MB) and put its files into `data/physbench/`.
 
 ```bash
-curl -L -o coves-data.zip https://github.com/arunshar/coves/releases/download/v1.0.0/coves-data.zip
-unzip coves-data.zip -d ..
+curl -L -o coves-data.zip https://github.com/arunshar/coves/releases/download/v1.0.1/coves-data.zip
+mkdir -p data/physbench
+unzip -j coves-data.zip -d data/physbench
 ```
 
-You can also build them yourself (see "Data"). Then one command runs a built-in detector, here boosted trees with joint training on five seeds. It takes under one minute.
+To check the download, run `shasum -a 256 -c SHA256SUMS` in `data/physbench`. The hashes in `INPUT_SHA256.txt` belong to files that you build yourself. They differ, because those files hold the public identifiers.
+
+You can also build them yourself (see "Data"). Do not mix downloaded and self-built files in one command, because their vessel numbers differ. Then one command runs a built-in detector, here boosted trees with joint training on five seeds. It takes under one minute. A network takes several minutes for each seed, and the command reports each finished seed.
 
 ```bash
 python -m coves.physbench.benchmark --development data/physbench/ais_2023_01_01_T64.npz data/physbench/ais_2023_01_02_T64.npz data/physbench/ais_2023_04_01_T64.npz data/physbench/ais_2023_07_15_T64.npz --test data/physbench/ais_2023_10_01_strict_T64.npz --detector trees
@@ -43,11 +48,24 @@ hand-coded spoofs           none     0.514  0.977  0.977     0.011  0.633  0.633
 dead reckoning              none     0.386  0.504  0.501     0.015  0.010  0.010  motion_gap_mean, motion_gap_mean
 ```
 
-The columns are the detector, the best untrained rule and the consistency rule. To test a detector of your own, write a function `fit(x, y, seed)` that returns a scoring function, and pass it as `--detector my_module:fit`. A window is an array `(64, 5)` with seconds, latitude, longitude, speed in knots and course in degrees. The windows come to your function in shuffled batches, and no batch holds a window together with its own spoof.
+The columns are the detector, the best untrained rule and the consistency rule. To test a detector of your own, write a function `fit(x, y, seed)` that returns a scoring function, and pass it as `--detector my_module:fit`. The label is 1 for a spoofed window, and a higher score must mean more suspicious. A window is an array `(64, 5)` with seconds, latitude, longitude, speed in knots and course in degrees. The windows come to your function in shuffled batches, and no batch holds a window together with its own spoof.
+
+This example trains on genuine windows only. Save it as `my_module.py` in the top folder, or add the folder of your module to `PYTHONPATH`.
+
+```python
+import numpy as np
+
+def fit(x, y, seed):
+    genuine = np.ptp(x[y == 0][:, :, 3], axis=1)      # speed range of the genuine windows
+    center, spread = genuine.mean(), genuine.std()
+    return lambda w: (np.ptp(w[:, :, 3], axis=1) - center) / spread
+```
+
+With the command above it scores an AUC of 0.627, 0.591 and 0.612 on the first three groups.
 
 - **What to report:** the AUC and the share found at 1% false alarms on the first three groups at 2 knots with joint training. Add the last two groups, because detectors of consistent spoofs often miss them.
 - **How to tune:** use a development day and keep the strict test file for the final run. For example, pass the first three days to `--development` and `data/physbench/ais_2023_07_15_T64.npz` to `--test`. The command removes the vessels that both share. This check uses the same shapes as the final test, so report which settings you tuned on it.
-- **Other options:** `--training-set` picks the spoofs in training, `--budgets` picks the sizes in testing, and `--out` saves the values of each seed. A detector that needs no spoofs can train on `x[y == 0]`.
+- **Other options:** `--training-set` picks the spoofs in training, `--budgets` picks the sizes in testing, and `--out` saves the settings and the values of each seed. A detector that needs no spoofs can train on `x[y == 0]`.
 
 ## Contents
 
@@ -62,10 +80,10 @@ The columns are the detector, the best untrained rule and the consistency rule. 
 
 ## Data
 
-The curated files of the benchmark come as a second download, `coves-data.zip` (112 MB). They hold a rank in place of the identifier of each vessel. You can also build them from the raw files, which are 1.7 GB as downloads for the five days. One day takes about one minute. `INPUT_SHA256.txt` gives the SHA-256 of every raw file and of every file that the code builds, with the public identifiers.
+The curated files of the benchmark come as a second download, `coves-data.zip` (112 MB). They hold a rank in place of the identifier of each vessel. You can also build them from the raw files, which are 1.7 GB as downloads for the five days. One day takes about one minute. The curated windows are under CC0 1.0, as is their source. `INPUT_SHA256.txt` gives the SHA-256 of every raw file and of every file that the code builds, with the public identifiers.
 
-- **AIS data:** NOAA publishes one file per day. The 2023 and 2024 files are at `https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/` and `.../2024/`. The 2025 file is at `https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/`. The benchmark uses 1 and 2 January, 1 April, 15 July and 1 October 2023. The case study adds 31 December 2024 and 1 January 2025.
-- **Published benchmark:** the audit reads `omad_data.zip`, which Hwang et al. (arXiv 2606.29721) link from their repository. Put it in `data/external/`.
+- **AIS data:** NOAA publishes one file per day. The 2023 and 2024 files are under `https://coast.noaa.gov/htdata/CMSP/AISDataHandler/`, for example `https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_01_01.zip`. The 2025 file is `https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/ais-2025-01-01.csv.zst`. The benchmark uses 1 and 2 January, 1 April, 15 July and 1 October 2023. The case study adds 31 December 2024 and 1 January 2025.
+- **Published benchmark:** the audit reads `omad_data.zip`, which Hwang et al. (arXiv 2606.29721) link from their repository, https://github.com/snudial/open-maritime-anomaly-detection. Put it in `data/external/`.
 - **TrAISformer:** put `models.py` of `github.com/CIA-Oceanix/TrAISformer`, commit 433de392, in `data/external/TrAISformer/`.
 
 Run every command from the top folder of this release, with `PYTHONPATH=.` set as above. Unzip each file of 2023 and 2024 into `data/raw/AIS_<date>/`. The 2025 file is `ais-2025-01-01.csv.zst`, and `zstd -d` unpacks it to `data/raw/AIS_2025_01_01/ais-2025-01-01.csv`. Then build the curated windows, here for one day:

@@ -760,6 +760,90 @@ def joint_table(rec: Records, num: Numbers) -> str:
     return "\n".join(lines) + "\n"
 
 
+CONSTANT_RUN = "2026-12-23_constant"
+
+
+def constant_table(rec: Records, num: Numbers) -> str:
+    """The arm that trains on one constant added velocity, beside the arm that trains on the shape."""
+    r = rec.get(CONSTANT_RUN, "constant.json")["result"]
+    joint, groups, lines = rec.result(JOINT_RUN["Cnn"]), r["groups"], []
+    if r["seeds"] != joint["config"]["seeds"]:
+        raise ValueError("the constant control and the joint arm used other seeds")
+    words = {"smooth": "Held", "abrupt": "Abrupt", "newsteps": "New"}
+    arm = {"smooth": "C", "abrupt": "B2", "newsteps": "B2"}
+    for label, det, tag in DETECTORS:
+        cells = []
+        for g, word in words.items():
+            d = groups[g]["detectors"][det]
+            k, own = (float(np.mean(d["auc"][a])) for a in ("K", arm[g]))
+            cells += [auc(k), auc(own)]
+            num.add(f"Const{word}{tag}", auc(k))
+            num.add(f"Const{word}{tag}ShapeMinusConstant", span(*(d["shape arm - K"][x] for x in ("mean", "low", "high"))))
+            num.add(f"Const{word}{tag}MinusRule", span(*(d["K - best rule"][x] for x in ("mean", "low", "high"))))
+        c = {a: float(np.mean(groups["constant"]["detectors"][det]["auc"][a])) for a in ("K", "C", "B2", "E")}
+        cells += [auc(c["K"]), auc(c["E"])]
+        num.add(f"ConstOwn{tag}", auc(c["K"]))
+        num.add(f"ConstOwn{tag}Joint", auc(c["E"]))
+        lines.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    best = {g: float(np.mean(d["best_rule_auc"])) for g, d in groups.items()}
+    num.add("ConstOwnRule", auc(best["constant"]))
+    marks = rec.get(CONSTANT_RUN + "_marks", "marks.json")["result"]
+    if not marks["within_limits"]:
+        raise ValueError("a mark rule left its limits on the constant spoof")
+    num.add("ConstMarkRange", f"{min(marks['mean'].values()):.3f} to {max(marks['mean'].values()):.3f}")
+    every = [d for g in words for d in groups[g]["detectors"].values()]
+    k_auc = [float(np.mean(d["auc"]["K"])) for d in every]
+    share = [d["share of the skill"] for d in every]
+    lead = [d["shape arm - K"] for d in every]
+    joint_own = [float(np.mean(d["auc"]["E"])) for d in groups["constant"]["detectors"].values()]
+    own = [float(np.mean(d["auc"]["K"])) for d in groups["constant"]["detectors"].values()]
+    nets = [float(np.mean(groups["constant"]["detectors"][n]["auc"][a])) for n in ("cnn", "gru", "transformer") for a in ("B2", "C", "E")]
+    num.add("ConstArmRange", f"{min(k_auc):.3f} to {max(k_auc):.3f}")
+    num.add("ConstLeadRange", f"{min(x['mean'] for x in lead):.3f} to {max(x['mean'] for x in lead):.3f}")
+    num.add("ConstShareRange", f"{100 * min(share):.0f}\\% to {100 * max(share):.0f}\\%")
+    num.add("ConstOwnRange", f"{min(own):.3f} to {max(own):.3f}")
+    num.add("ConstOwnJointRange", f"{min(joint_own):.3f} to {max(joint_own):.3f}")
+    num.add("ConstOwnNetworksRange", f"{min(nets):.3f} to {max(nets):.3f}")
+    read = r["reading"]
+    if not (read["reading"] == "K1" and read["constant_arm_above_the_best_rule"] == ["trees on newsteps"]
+            and len(read["constant_velocity_found_above_chance"]) == 5 and max(joint_own) < 0.6):
+        raise ValueError(f"the text on the constant control no longer holds: {read}")
+    lines += ["\\midrule", "Best untrained rule & " + " & ".join(
+        f"\\multicolumn{{2}}{{c}}{{{auc(best[g])}}}" for g in (*words, "constant")) + " \\\\"]
+    return "\n".join(lines) + "\n"
+
+
+def joint_found_table(rec: Records, num: Numbers) -> str:
+    """Share found at 1% false alarms with abrupt, smooth and joint training, beside the best rule at that point."""
+    groups = {"Held": [f"unseen:{f}@2" for f, _ in SMOOTH_SHAPES], "New": [f"newabrupt:{f}@2" for f in ("diag_step", "box")],
+              "Abrupt": [f"abrupt:{f}@2" for f in ("speed_step", "course_step", "position_jump")]}
+
+    def found(key, group, score):
+        return float(np.mean([rec.cell(JOINT_RUN[key], c, score, "tpr_per_seed") for c in groups[group]]))
+    order, lines, share = ("Held", "Abrupt", "New"), [], {}
+    for label, prefix, key, tag in JOINT_DETECTORS:
+        share[tag] = {g: [found(key, g, prefix + a) for a in ("B2", "C", "E")] for g in order}
+        lines.append(f"{label} & " + " & ".join(f"{100 * v:.1f}" for g in order for v in share[tag][g]) + " \\\\")
+        num.add(f"JAbrupt{tag}JointFound", pct(share[tag]["Abrupt"][2]))
+        num.add(f"JNew{tag}JointFound", pct(share[tag]["New"][2]))
+    num.add("JHeldLogitJointFound", pct(share["Logit"]["Held"][2]))
+    num.add("JHeldLogitSmoothFound", pct(share["Logit"]["Held"][1]))
+    num.add("JAbruptCnnAbruptFound", pct(share["Cnn"]["Abrupt"][0]))
+    nets_only = ("Cnn", "Gru", "Transformer")
+    nets = [share[t][g][2] for t in nets_only for g in order]
+    num.add("JNetJointFoundRange", f"{100 * min(nets):.1f}\\% to {100 * max(nets):.1f}\\%")
+    rules = [n for n in rec.result(JOINT_RUN["Cnn"])["score_names"] if n.startswith("rule:")]
+    num.add("JHeldRuleFound", pct(max(found("Cnn", "Held", n) for n in rules)))
+    lines += ["\\midrule", "Best rule & " + " & ".join(
+        f"\\multicolumn{{3}}{{c}}{{{100 * max(found('Cnn', g, n) for n in rules):.1f}}}" for g in order) + " \\\\"]
+    kept = {t: [share[t][g][2] / share[t][g][0] for g in ("Abrupt", "New")] for t in share}
+    if not (min(kept["Tree"]) > 0.5 and max(kept["Cnn"] + kept["Gru"]) < 0.5
+            and all(share[t][g][2] < share[t][g][0] for t in ("Tree", *nets_only) for g in ("Abrupt", "New"))
+            and all(share["Logit"][g][2] > share["Logit"][g][0] for g in ("Abrupt", "New"))):
+        raise ValueError(f"the text on joint training at a low false alarm rate no longer holds: {share}")
+    return "\n".join(lines) + "\n"
+
+
 DETECTORS = (("Boosted trees", "trees", "Tree"), ("Logistic regression", "logistic", "Logit"), ("CNN", "cnn", "Cnn"),
              ("GRU", "gru", "Gru"), ("Transformer", "transformer", "Transformer"))
 SMOOTH_SHAPES = (("offset_hold", "Offset"), ("detour", "Detour"), ("weave", "Weave"), ("slowdown", "Slowdown"), ("dogleg", "Dogleg"))
@@ -1263,6 +1347,8 @@ def build(runs: Path) -> dict[str, str]:
     files["tab_event.tex"] = event_table(rec, num)
     stale_numbers(rec, num)
     files["tab_mix.tex"] = mix_table(rec, num)
+    files["tab_joint_found.tex"] = joint_found_table(rec, num)
+    files["tab_constant.tex"] = constant_table(rec, num)
     check_text_signs(num.items)
     files["numbers.tex"] = num.tex()
     return files

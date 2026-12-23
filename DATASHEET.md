@@ -11,10 +11,11 @@ The U.S. Coast Guard collects the position reports of ships (Automatic Identific
 ## Content
 
 - **Instance:** a window of 64 position reports of one vessel. Each report has the time in seconds, latitude, longitude, reported speed in knots and reported course in degrees.
+- **Files:** each `.npz` file holds `windows` with shape (N, 64, 5) and `mmsi` with shape (N). The time is in seconds since 1 January 1970 (UTC).
 - **Identifier:** the split needs to know which windows share a vessel. Files that you build hold the public identifier of the vessel. The files in `coves-data.zip` hold a rank in its place. A comparison with the public files of NOAA can still show which vessel a window belongs to.
 - **Size:** 77,034 development windows from 11,075 vessels, and 4,720 windows from 1,313 vessels in the strict test set. No vessel of the strict test set appears in the raw files of the development days.
 - **Label:** a window is genuine if we did not change it, and spoofed if our code changed it. An unknown real spoof in the raw data would carry a genuine label.
-- **Spoofs:** 14 shapes of added velocity and white noise from one generator, three hand-coded spoofs, and dead reckoning. The added velocity has a budget, which is 0.5, 1, 2 or 4 knots in the tests and a uniform draw between 0.5 and 4 knots in training. It is capped at half of the median speed of the window. The hand-coded spoofs and dead reckoning have no budget.
+- **Spoofs:** 14 shapes of added velocity and white noise from one generator, three hand-coded spoofs, and dead reckoning. The generator also makes a constant added velocity, which serves as a control. The added velocity has a budget, which is 0.5, 1, 2 or 4 knots in the tests and a uniform draw between 0.5 and 4 knots in training. It is capped at half of the median speed of the window. The hand-coded spoofs and dead reckoning have no budget.
 
 ## Vessels
 
@@ -49,4 +50,4 @@ We know of no public AIS data with confirmed labels for careful spoofing of sing
 
 ## Access, license and changes
 
-The raw files are public at NOAA, and `README.md` gives the addresses. `INPUT_SHA256.txt` holds the checksums of the raw files and of the files that the code builds. The code is under the MIT License. A change of the data or of the draws will get a new version number, because it changes the scores.
+The raw files are public at NOAA, and `README.md` gives the addresses. `INPUT_SHA256.txt` holds the checksums of the raw files and of the files that the code builds. The code is under the MIT License. The curated windows are under CC0 1.0. They derive from the AIS files of NOAA and the U.S. Coast Guard, which NOAA places in the public domain under CC0 1.0. NOAA intends the data for coastal and ocean planning. The [questions and answers of Marine Cadastre](https://coast.noaa.gov/data/marinecadastre/ais/faq.pdf) also repeat conditions of the Coast Guard. Among them, nobody may charge a fee for the use of AIS data or pass it on for other purposes than the approved ones. Raw material of the U.S. Government is not subject to copyright in the United States. A change of the data or of the draws will get a new version number, because it changes the scores. Version 1.0.1 changes the texts, the messages of the command and one control study. Its data, draws and scores are those of version 1.0.0.

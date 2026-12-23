@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +29,8 @@ from coves.physbench.study import (
 )
 from coves.physbench.trees import train_trees
 
+VERSION = "1.0.1"                                         # raise it with every release, see DATASHEET.md
+SMALLEST_IDENTIFIER = 1_000_000                           # the download holds ranks, which are far below this
 SEEDS = (20, 21, 22, 23, 24)
 ALL_ARMS = {**ARMS, **JOINT_ARM}                          # the place of an arm in this list seeds its spoofs
 TRAINING_SETS = {"hand-coded": "B", "abrupt": "B2", "smooth": "C", "mix": "D", "white-noise": "white", "joint": "E"}
@@ -66,7 +69,8 @@ def score_apart(score, x, seed: int) -> np.ndarray:
         rows = rng.permutation(np.concatenate([np.flatnonzero(genuine), n + np.flatnonzero(~genuine)]))
         values = np.asarray(score(x[rows].copy()), float)
         if values.shape != rows.shape or not np.isfinite(values).all():
-            raise ValueError("the detector must return one finite score for each window")
+            raise ValueError(f"the detector must return one finite score for each window: got shape {values.shape}, "
+                             f"expected {rows.shape}")
         out[rows] = values
     return out
 
@@ -76,7 +80,11 @@ class Benchmark:
 
     def __init__(self, development, test, n_train: int = 8000, n_test: int = 2048):
         self.windows, self.vessels = load_pool(development)
-        self.new = new_vessel_windows(load_pool([test]), self.vessels)
+        pool = load_pool([test])
+        if (self.vessels.max() < SMALLEST_IDENTIFIER) != (pool[1].max() < SMALLEST_IDENTIFIER):
+            raise ValueError("one side holds the ranks of the download and the other holds public vessel identifiers, "
+                             "so shared vessels would stay in the test set: use files of one kind")
+        self.new = new_vessel_windows(pool, self.vessels)
         self.sizes = n_train, n_test
 
     def _split(self, seed: int):
@@ -102,16 +110,20 @@ class Benchmark:
         """One row for each group and budget, with the detector beside the best untrained rule.
 
         ``fit(x, y, seed)`` returns a function that scores windows. A detector that needs no spoofs can
-        ignore ``y`` or train on ``x[y == 0]``. Its windows come in shuffled batches (see ``score_apart``). The rule is chosen on the test set by its mean, which favors it.
+        ignore ``y`` or train on ``x[y == 0]``. Its windows come in shuffled batches (see ``score_apart``).
+        The rule is chosen on the test set by its mean, which favors it.
         """
         cells: dict = {}
         for seed in seeds:
             score = fit(*self.train(seed, training_set), seed)
+            if not callable(score):
+                raise TypeError("fit must return a function that scores windows")
             for group, _, b, x, y in self.tests(seed, budgets):
                 scores = {"detector": score_apart(score, x, seed), **simple_rules(x)}
                 for name, s in scores.items():
                     for measure, value in (("auc", tie_aware_auc(s, y)), ("found", tpr_at_fpr(s, y))):
                         cells.setdefault((group, b), {}).setdefault(measure, {}).setdefault(name, {}).setdefault(seed, []).append(value)
+            print(f"seed {seed} done", file=sys.stderr, flush=True)
         rows = []
         for (group, b), measures in cells.items():
             row = {"group": group, "budget": b, "training_set": training_set, "seeds": list(seeds)}
@@ -146,16 +158,22 @@ def main(argv=None) -> list[dict]:
     p.add_argument("--budgets", type=float, nargs="+", default=[2.0])
     p.add_argument("--n-train", type=int, default=8000)
     p.add_argument("--n-test", type=int, default=2048)
-    p.add_argument("--out", type=Path, default=None, help="new .json file for the per-seed values")
+    p.add_argument("--out", type=Path, default=None, help="new .json file for the settings and the per-seed values")
     a = p.parse_args(argv)
+    if a.out and (a.out.exists() or not a.out.parent.is_dir()):
+        p.error(f"--out needs a new file in an existing folder: {a.out}")
+    if min(a.budgets) <= 0:
+        p.error("every budget must be above 0")
+    if ":" not in a.detector and a.detector not in DETECTORS:
+        p.error(f"unknown detector {a.detector!r}: use one of {', '.join(DETECTORS)}, or MODULE:FUNCTION")
     module, _, function = a.detector.partition(":")
     fit = getattr(importlib.import_module(module), function) if function else DETECTORS[a.detector]
     bench = Benchmark(a.development, a.test, a.n_train, a.n_test)
     rows = bench.evaluate(fit, a.training_set, a.seeds, a.budgets)
+    print(bench.table(rows))
     if a.out:
         with open(a.out, "x") as f:
-            json.dump(rows, f, indent=1)
-    print(bench.table(rows))
+            json.dump({"version": VERSION, "args": vars(a), "rows": rows}, f, indent=1, default=str)
     return rows
 
 

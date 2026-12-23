@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this benchmark, please cite the paper."
-title: "Benchmarking AIS Spoof Detection on Injected Spoofs: Pitfalls, Checks, and a Self-Consistent Benchmark"
+title: "CoVeS: Consistent Velocity Spoofs"
 type: software
 authors:
   - family-names: Sharma
@@ -8,4 +8,14 @@ authors:
     affiliation: "University of Minnesota, Twin Cities"
 repository-code: "https://github.com/arunshar/coves"
 license: MIT
-version: "1.0.0"
+version: "1.0.1"
+date-released: "2026-12-23"
+preferred-citation:
+  type: unpublished
+  title: "Benchmarking AIS Spoof Detection on Injected Spoofs: Pitfalls, Checks, and a Self-Consistent Benchmark"
+  authors:
+    - family-names: Sharma
+      given-names: Arun
+      affiliation: "University of Minnesota, Twin Cities"
+  year: 2026
+  url: "https://github.com/arunshar/coves"

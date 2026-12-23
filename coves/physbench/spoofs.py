@@ -12,6 +12,7 @@ Abrupt mechanisms:    speed_step, course_step, position_jump. They match the smo
                       speed and in consistency, and not in displacement or duration (see ``matched``).
 New abrupt shapes:    diag_step and box change velocity between two fixes, like the abrupt mechanisms, and
                       ramp_step reaches a speed step over 2 to 5 fixes. No arm trains on them.
+Control:              constant. One velocity is added to every fix, so the added velocity has no shape in time.
 Outside family:       dead_reckoning. The vessel reports a constant speed and course from some
                       point on. It is not an added smooth velocity and has no budget.
 Hand-coded spoofs:    speed_spike, heading_jump, teleport. They change one field and leave the rest,
@@ -29,9 +30,10 @@ HAND = ("speed_spike", "heading_jump", "teleport")
 ABRUPT = ("speed_step", "course_step", "position_jump")
 OUTSIDE = ("dead_reckoning",)
 NEW_ABRUPT = ("diag_step", "box", "ramp_step")
+CONSTANT = ("constant",)
 TRAIN_BUDGET = (0.5, 4.0)
 # New families go at the end, so that the draws of the earlier ones never change.
-FAMILY_ID = {f: i for i, f in enumerate((*TRAIN_SMOOTH, *HELD_OUT, *HAND, "white", *ABRUPT, *OUTSIDE, *NEW_ABRUPT))}
+FAMILY_ID = {f: i for i, f in enumerate((*TRAIN_SMOOTH, *HELD_OUT, *HAND, "white", *ABRUPT, *OUTSIDE, *NEW_ABRUPT, *CONSTANT))}
 
 
 def round_like_ais(w: np.ndarray) -> np.ndarray:
@@ -113,6 +115,8 @@ def _shape(w, family, rng) -> np.ndarray:
         return step * (d if family == "speed_step" else d @ np.array([[0.0, 1.0], [-1.0, 0.0]]))
     if family == "position_jump":
         return (np.arange(len(tau)) == rng.integers(1, len(tau) - 1)).astype(float)[:, None] * fixed
+    if family == "constant":
+        return np.tile(fixed, (len(tau), 1))
     if family == "white":
         return rng.standard_normal((len(tau), 2))
     if family == "diag_step":
