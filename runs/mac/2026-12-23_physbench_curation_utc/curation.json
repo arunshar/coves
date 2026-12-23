@@ -1,0 +1,59 @@
+{
+ "args": {
+  "module": "physbench.windows",
+  "T": 64,
+  "times": "UTC"
+ },
+ "input_sha256": {
+  "data/raw/AIS_2023_01_01/AIS_2023_01_01.csv": "fc5c39a0d9fe9ddd05fbcb9e70cb0b8fde591298ff7926cdf8c8273839047c7a",
+  "data/raw/AIS_2023_01_02/AIS_2023_01_02.csv": "7c07f49363e6c19e0573a98bbefe351baddb85d10323da41cc584d3066038b03",
+  "data/raw/AIS_2023_04_01/AIS_2023_04_01.csv": "aa341c21fa96983ef0862abc98f30c87e6b4f948ccca63e26fefb5e2cf64b1a6",
+  "data/raw/AIS_2023_07_15/AIS_2023_07_15.csv": "f77be881e8b7a6ccfcace167b93f81679f4d4548169c7231c06c3210be2e9f70",
+  "data/raw/AIS_2023_10_01/AIS_2023_10_01.csv": "0c5aeab7a86f94208922c4b55378509268ba21705dc604185a0f80da22d7d2d0"
+ },
+ "result": {
+  "days": {
+   "2023_01_01": {
+    "vessels": 15932,
+    "fixes": 8156237,
+    "unavailable_fixes": 1263462,
+    "windows": 14893,
+    "rejected": 78562
+   },
+   "2023_01_02": {
+    "vessels": 15821,
+    "fixes": 7861367,
+    "unavailable_fixes": 1215552,
+    "windows": 13949,
+    "rejected": 76544
+   },
+   "2023_04_01": {
+    "vessels": 17044,
+    "fixes": 8540618,
+    "unavailable_fixes": 1302072,
+    "windows": 19937,
+    "rejected": 77272
+   },
+   "2023_07_15": {
+    "vessels": 23516,
+    "fixes": 10068102,
+    "unavailable_fixes": 1668918,
+    "windows": 28255,
+    "rejected": 81255
+   },
+   "2023_10_01": {
+    "vessels": 20483,
+    "fixes": 8016133,
+    "unavailable_fixes": 1388534,
+    "windows": 18413,
+    "rejected": 59947
+   }
+  },
+  "strict": {
+   "windows_in": 18413,
+   "raw_vessels": 33925,
+   "windows_kept": 4720,
+   "vessels_kept": 1313
+  }
+ }
+}

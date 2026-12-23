@@ -1,0 +1,3835 @@
+{
+ "args": {
+  "event": "data/raw/AIS_2024_12_31/AIS_2024_12_31.csv",
+  "control": "data/raw/AIS_2023_10_01/AIS_2023_10_01.csv",
+  "control4": "data/raw/AIS_2023_01_01/AIS_2023_01_01.csv",
+  "caches": [
+   "data/physbench/ais_2023_01_01_T64.npz",
+   "data/physbench/ais_2023_01_02_T64.npz",
+   "data/physbench/ais_2023_04_01_T64.npz",
+   "data/physbench/ais_2023_07_15_T64.npz"
+  ],
+  "extra": [
+   "next_day=data/raw/AIS_2025_01_01/ais-2025-01-01.csv"
+  ],
+  "pool_days": [
+   "control1",
+   "control4",
+   "event"
+  ],
+  "out": "runs/mac/2026-12-22_event_study_v2b",
+  "seeds": [
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "n_train": 8000,
+  "epochs": 60,
+  "draws": 2000,
+  "threads": 4
+ },
+ "input_sha256": {
+  "data/raw/AIS_2024_12_31/AIS_2024_12_31.csv": "e7430ee7204d90b023d6685145df26fd38ed6abaf530758492f85ea88c7b316e",
+  "data/raw/AIS_2023_10_01/AIS_2023_10_01.csv": "0c5aeab7a86f94208922c4b55378509268ba21705dc604185a0f80da22d7d2d0",
+  "data/raw/AIS_2023_01_01/AIS_2023_01_01.csv": "fc5c39a0d9fe9ddd05fbcb9e70cb0b8fde591298ff7926cdf8c8273839047c7a",
+  "data/raw/AIS_2025_01_01/ais-2025-01-01.csv": "1bf26826751fe3e148df55c74566eafc6dd1b20a47b7810995909de88702a268"
+ },
+ "env": {
+  "python": "3.12.13",
+  "torch": "2.12.1",
+  "numpy": "2.5.1",
+  "threads": 4
+ },
+ "result": {
+  "rule": {
+   "box": {
+    "lat_min": 26.0,
+    "lat_max": 30.5,
+    "lon_min": -97.5,
+    "lon_max": -88.0
+   },
+   "window_fixes": 64,
+   "late_from_s": 68400,
+   "quantile": 0.99,
+   "jump_knots": 60.0,
+   "jump_km": 5.0,
+   "jump_max_step_s": 600.0,
+   "times_control": 3.0,
+   "zero_fallback": 0.01,
+   "bootstrap_seed": 0,
+   "late_split": "chosen after the gate was seen",
+   "extra_days": [
+    "next_day"
+   ],
+   "pool_days": [
+    "control1",
+    "control4",
+    "event"
+   ],
+   "empty_speed_read_as": 102.3,
+   "empty_course_read_as": 360.0
+  },
+  "sets": {
+   "control1": {
+    "vessels_in_box": 3484,
+    "rows_without_number": 0,
+    "rows_with_empty_speed_or_course": 0,
+    "unavailable_fixes": 174080,
+    "candidate_windows": 26058,
+    "rejected_windows": 20899,
+    "windows_with_gate_length_jump": 0,
+    "subsets": {
+     "all": {
+      "windows": 5159,
+      "vessels": 1073
+     },
+     "late": {
+      "windows": 1064,
+      "vessels": 509
+     },
+     "early": {
+      "windows": 4095,
+      "vessels": 962
+     },
+     "jump": {
+      "windows": 0,
+      "vessels": 0
+     },
+     "no_jump": {
+      "windows": 5159,
+      "vessels": 1073
+     },
+     "no_jump_late": {
+      "windows": 1064,
+      "vessels": 509
+     }
+    },
+    "windows_failing_passes_filter": 0,
+    "share_failing_passes_filter": 0.0
+   },
+   "control4": {
+    "vessels_in_box": 3465,
+    "rows_without_number": 0,
+    "rows_with_empty_speed_or_course": 0,
+    "unavailable_fixes": 186993,
+    "candidate_windows": 33762,
+    "rejected_windows": 29444,
+    "windows_with_gate_length_jump": 1,
+    "subsets": {
+     "all": {
+      "windows": 4318,
+      "vessels": 1018
+     },
+     "late": {
+      "windows": 1048,
+      "vessels": 515
+     },
+     "early": {
+      "windows": 3270,
+      "vessels": 810
+     },
+     "jump": {
+      "windows": 1,
+      "vessels": 1
+     },
+     "no_jump": {
+      "windows": 4317,
+      "vessels": 1017
+     },
+     "no_jump_late": {
+      "windows": 1047,
+      "vessels": 514
+     }
+    },
+    "windows_failing_passes_filter": 1,
+    "share_failing_passes_filter": 0.0002315886984715146
+   },
+   "event": {
+    "vessels_in_box": 3510,
+    "rows_without_number": 0,
+    "rows_with_empty_speed_or_course": 0,
+    "unavailable_fixes": 161645,
+    "candidate_windows": 29561,
+    "rejected_windows": 24647,
+    "windows_with_gate_length_jump": 148,
+    "subsets": {
+     "all": {
+      "windows": 4914,
+      "vessels": 1056
+     },
+     "late": {
+      "windows": 1270,
+      "vessels": 551
+     },
+     "early": {
+      "windows": 3644,
+      "vessels": 924
+     },
+     "jump": {
+      "windows": 148,
+      "vessels": 103
+     },
+     "no_jump": {
+      "windows": 4766,
+      "vessels": 1051
+     },
+     "no_jump_late": {
+      "windows": 1196,
+      "vessels": 540
+     }
+    },
+    "windows_failing_passes_filter": 180,
+    "share_failing_passes_filter": 0.03663003663003663
+   },
+   "next_day": {
+    "vessels_in_box": 3381,
+    "rows_without_number": 0,
+    "rows_with_empty_speed_or_course": 161750,
+    "unavailable_fixes": 161731,
+    "candidate_windows": 27680,
+    "rejected_windows": 22324,
+    "windows_with_gate_length_jump": 51,
+    "subsets": {
+     "all": {
+      "windows": 5356,
+      "vessels": 1060
+     },
+     "late": {
+      "windows": 1312,
+      "vessels": 541
+     },
+     "early": {
+      "windows": 4044,
+      "vessels": 918
+     },
+     "jump": {
+      "windows": 51,
+      "vessels": 37
+     },
+     "no_jump": {
+      "windows": 5305,
+      "vessels": 1057
+     },
+     "no_jump_late": {
+      "windows": 1269,
+      "vessels": 529
+     }
+    },
+    "windows_failing_passes_filter": 57,
+    "share_failing_passes_filter": 0.010642270351008214
+   }
+  },
+  "training_pool": {
+   "windows": 77034,
+   "vessels": 11075,
+   "windows_removed": 25518,
+   "vessels_removed": 2645,
+   "windows_left": 51516,
+   "vessels_left": 8430
+  },
+  "training": {
+   "20": {
+    "kept_share": {
+     "B": 0.9995,
+     "B2": 0.99875,
+     "C": 0.99675,
+     "D": 0.99875,
+     "E": 0.998
+    },
+    "last_loss": {
+     "B2": 0.45057268542551127,
+     "C": 0.3929875965835398
+    }
+   },
+   "21": {
+    "kept_share": {
+     "B": 0.99975,
+     "B2": 0.999125,
+     "C": 0.99775,
+     "D": 0.99875,
+     "E": 0.99825
+    },
+    "last_loss": {
+     "B2": 0.4395514826452152,
+     "C": 0.3806898530579187
+    }
+   },
+   "22": {
+    "kept_share": {
+     "B": 0.99975,
+     "B2": 0.99875,
+     "C": 0.998,
+     "D": 0.999125,
+     "E": 0.998625
+    },
+    "last_loss": {
+     "B2": 0.4522989568483546,
+     "C": 0.38349026304208683
+    }
+   },
+   "23": {
+    "kept_share": {
+     "B": 0.999875,
+     "B2": 0.998625,
+     "C": 0.99675,
+     "D": 0.99875,
+     "E": 0.998
+    },
+    "last_loss": {
+     "B2": 0.4420750156736953,
+     "C": 0.3842094043815886
+    }
+   },
+   "24": {
+    "kept_share": {
+     "B": 0.99975,
+     "B2": 0.999,
+     "C": 0.997875,
+     "D": 0.997875,
+     "E": 0.99775
+    },
+    "last_loss": {
+     "B2": 0.454970885027159,
+     "C": 0.39278057685370854
+    }
+   }
+  },
+  "scores": {
+   "rule:motion_gap_mean": {
+    "thresholds": [
+     1.0915950169634372
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.009263547938860583,
+    "event": {
+     "all": {
+      "share": 0.051892551892551896,
+      "low": 0.044473897156729066,
+      "high": 0.060458367814060034,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.07244094488188976,
+      "low": 0.0549271107511642,
+      "high": 0.09278655266090832,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.04473106476399561,
+      "low": 0.03739970575225494,
+      "high": 0.05344832462162584,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.022450692404532104,
+      "low": 0.0176652439376032,
+      "high": 0.028227344019799698,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.015050167224080268,
+      "low": 0.00846722141750875,
+      "high": 0.022802819892599153,
+      "empty_draws": 0
+     }
+    },
+    "responds": true,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.020537714712471993,
+        "low": 0.015061333097357821,
+        "high": 0.026316548582995945,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.042682926829268296,
+        "low": 0.028948683267118566,
+        "high": 0.0575472567891829,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.013353115727002967,
+        "low": 0.008679484410990458,
+        "high": 0.01858007146418398,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.011121583411875588,
+        "low": 0.0069988250344738155,
+        "high": 0.01606835507860562,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.01024428684003152,
+        "low": 0.004041955562404745,
+        "high": 0.017743302351011476,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        3.637222917881836
+       ],
+       "control1": 0.0003876720294630742,
+       "control4": 0.0004631773969430292,
+       "event": {
+        "all": {
+         "share": 0.03072853072853073,
+         "low": 0.024592956336545697,
+         "high": 0.03727301191563077,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.05826771653543307,
+         "low": 0.041388308525689144,
+         "high": 0.0771660978843783,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.021130625686059275,
+         "low": 0.016105779524459875,
+         "high": 0.026606887390935155,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.9391891891891891,
+         "low": 0.8958255597014926,
+         "high": 0.975419751454257,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.002517834662190516,
+         "low": 0.0012448068228471392,
+         "high": 0.004049489036367304,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.0,
+         "low": 0.0,
+         "high": 0.0,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:motion_gap_max": {
+    "thresholds": [
+     5.2569059611551054
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.009263547938860583,
+    "event": {
+     "all": {
+      "share": 0.08567358567358567,
+      "low": 0.07497945342799706,
+      "high": 0.09733841302433655,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.09055118110236221,
+      "low": 0.07131159298794687,
+      "high": 0.11232668510487491,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.08397365532381998,
+      "low": 0.0724943744640005,
+      "high": 0.096181444313355,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.05728073856483424,
+      "low": 0.04878538352526144,
+      "high": 0.06675375443733493,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.034280936454849496,
+      "low": 0.0233096713467723,
+      "high": 0.04770024560410785,
+      "empty_draws": 0
+     }
+    },
+    "responds": true,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.03790141896938014,
+        "low": 0.03023343708953787,
+        "high": 0.046116991116991114,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.054878048780487805,
+        "low": 0.04051541448103572,
+        "high": 0.07044582204421408,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.032393669634025714,
+        "low": 0.024757976374940448,
+        "high": 0.04067978344373588,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.028652214891611686,
+        "low": 0.021687362786968027,
+        "high": 0.03618373852374534,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.022852639873916468,
+        "low": 0.013868051656372825,
+        "high": 0.032077199181779585,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        105.8065492025315
+       ],
+       "control1": 0.0,
+       "control4": 0.0002315886984715146,
+       "event": {
+        "all": {
+         "share": 0.03296703296703297,
+         "low": 0.0268973893194949,
+         "high": 0.03951296192017625,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.05826771653543307,
+         "low": 0.041388308525689144,
+         "high": 0.0771660978843783,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.024149286498353458,
+         "low": 0.018941347473925927,
+         "high": 0.029654820209778686,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 1.0,
+         "low": 1.0,
+         "high": 1.0,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.0029374737725556023,
+         "low": 0.0014769496837679552,
+         "high": 0.00453181993174685,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.0,
+         "low": 0.0,
+         "high": 0.0,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:speed_max": {
+    "thresholds": [
+     18.242000000000008
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.034043538675312644,
+    "event": {
+     "all": {
+      "share": 0.022588522588522588,
+      "low": 0.01486062755096575,
+      "high": 0.03155831790531605,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.014960629921259842,
+      "low": 0.006716529102195034,
+      "high": 0.024685982025651348,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.025246981339187707,
+      "low": 0.016600581317759357,
+      "high": 0.035150439295740465,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.013513513513513514,
+      "low": 0.0,
+      "high": 0.03472625968992246,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.022870331514897188,
+      "low": 0.01508867555176855,
+      "high": 0.03175342463295971,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.01588628762541806,
+      "low": 0.007164400911213365,
+      "high": 0.02640657796047467,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.009895444361463779,
+        "low": 0.006051720970599322,
+        "high": 0.01467058512383691,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.009908536585365854,
+        "low": 0.004450873722387076,
+        "high": 0.016794382070541927,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.009891196834817012,
+        "low": 0.005597111229900455,
+        "high": 0.015405589820705024,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.0392156862745098,
+        "low": 0.0,
+        "high": 0.10810810810810811,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.009613572101790764,
+        "low": 0.005709754969968569,
+        "high": 0.014509354715540282,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.008668242710795903,
+        "low": 0.003199936051159073,
+        "high": 0.015384615384615385,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        17.944999999999983
+       ],
+       "control1": 0.011823996898623764,
+       "control4": 0.03774895785085688,
+       "event": {
+        "all": {
+         "share": 0.023809523809523808,
+         "low": 0.015849777911858782,
+         "high": 0.0329651607072643,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.01653543307086614,
+         "low": 0.007726935765734835,
+         "high": 0.026644764168980786,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.026344676180021953,
+         "low": 0.0173065594071723,
+         "high": 0.036451302690306435,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.02702702702702703,
+         "low": 0.0059515004226542685,
+         "high": 0.05634801718110074,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.02370960973562736,
+         "low": 0.015901262716194665,
+         "high": 0.03263975581315589,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.017558528428093644,
+         "low": 0.008183306055646482,
+         "high": 0.02822950444625699,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:speed_range": {
+    "thresholds": [
+     12.2
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.011347846225104215,
+    "event": {
+     "all": {
+      "share": 0.013634513634513635,
+      "low": 0.009755869945675816,
+      "high": 0.018007049368951568,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.011023622047244094,
+      "low": 0.005262468999724442,
+      "high": 0.01834880690013692,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.014544456641053787,
+      "low": 0.010008050786487189,
+      "high": 0.019425874983117486,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.014057910197230381,
+      "low": 0.010074988770675168,
+      "high": 0.01854992327023181,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.011705685618729096,
+      "low": 0.005577467377902868,
+      "high": 0.01944305694305694,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.008401792382374906,
+        "low": 0.005244099262319924,
+        "high": 0.0120716630607517,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.011432926829268292,
+        "low": 0.005773354713586391,
+        "high": 0.018197681434907343,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.00741839762611276,
+        "low": 0.004203577055744012,
+        "high": 0.011302473289298972,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.058823529411764705,
+        "low": 0.0,
+        "high": 0.1346153846153846,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.007917059377945335,
+        "low": 0.00488965450501954,
+        "high": 0.011639064787757275,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.009456264775413711,
+        "low": 0.004186907917290278,
+        "high": 0.015767250860506316,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        11.544999999999982
+       ],
+       "control1": 0.011823996898623764,
+       "control4": 0.013895321908290875,
+       "event": {
+        "all": {
+         "share": 0.01628001628001628,
+         "low": 0.012259087084921535,
+         "high": 0.020890548058899894,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.012598425196850394,
+         "low": 0.006253553224115254,
+         "high": 0.020392319215781118,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.01756311745334797,
+         "low": 0.012758493774827713,
+         "high": 0.022778701667582918,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.0,
+         "low": 0.0,
+         "high": 0.0,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.01678556441460344,
+         "low": 0.012627743156155665,
+         "high": 0.021582962250013705,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.013377926421404682,
+         "low": 0.006643694571812965,
+         "high": 0.02170032977063737,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:speed_sd": {
+    "thresholds": [
+     3.974911811952179
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.010189902732746642,
+    "event": {
+     "all": {
+      "share": 0.01098901098901099,
+      "low": 0.007392508272812262,
+      "high": 0.01534426163481483,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.011023622047244094,
+      "low": 0.005234534000341791,
+      "high": 0.018278972535657557,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.010976948408342482,
+      "low": 0.006963887421468223,
+      "high": 0.015997026274397662,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.011330255979857323,
+      "low": 0.007613531359645856,
+      "high": 0.015816312957392668,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.011705685618729096,
+      "low": 0.005520178974304245,
+      "high": 0.019417680726843346,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.008215085884988798,
+        "low": 0.004959406601356411,
+        "high": 0.012186639246631426,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.012195121951219513,
+        "low": 0.006273410298698919,
+        "high": 0.018868311800972825,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.006923837784371909,
+        "low": 0.0036722175675748077,
+        "high": 0.011032347953514082,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.058823529411764705,
+        "low": 0.0,
+        "high": 0.1346153846153846,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.007728557964184732,
+        "low": 0.004557854853468363,
+        "high": 0.011690454128734026,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.01024428684003152,
+        "low": 0.004625351164047891,
+        "high": 0.016770772112841597,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        3.684677021623699
+       ],
+       "control1": 0.012017832913355302,
+       "control4": 0.012737378415933302,
+       "event": {
+        "all": {
+         "share": 0.013024013024013023,
+         "low": 0.00899138976738664,
+         "high": 0.017806980698384704,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.012598425196850394,
+         "low": 0.006050414246110724,
+         "high": 0.02075067530235128,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.013172338090010977,
+         "low": 0.008851822033217958,
+         "high": 0.018518648454797764,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.0,
+         "low": 0.0,
+         "high": 0.0,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.013428451531682753,
+         "low": 0.009262975923638748,
+         "high": 0.018432496460692123,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.013377926421404682,
+         "low": 0.006420032102728732,
+         "high": 0.021933779756067463,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:speed_step_mean": {
+    "thresholds": [
+     0.9229523809523823
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.008800370541917554,
+    "event": {
+     "all": {
+      "share": 0.009361009361009361,
+      "low": 0.0058284522360683225,
+      "high": 0.013295166804592987,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.007874015748031496,
+      "low": 0.003294825119829696,
+      "high": 0.013311702717692732,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.009879253567508232,
+      "low": 0.005896495173214402,
+      "high": 0.014350588361572249,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.009651699538396978,
+      "low": 0.00603303025243249,
+      "high": 0.013704400258494313,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.008361204013377926,
+      "low": 0.0035301396266634376,
+      "high": 0.014146975221797925,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.0076549663928304704,
+        "low": 0.004114360608452053,
+        "high": 0.01181863604130124,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.011432926829268292,
+        "low": 0.00537170455852291,
+        "high": 0.0184001226993865,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.006429277942631058,
+        "low": 0.003163671483070532,
+        "high": 0.010258551081813031,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.058823529411764705,
+        "low": 0.0,
+        "high": 0.13513513513513514,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.0071630537229029215,
+        "low": 0.003663003663003663,
+        "high": 0.011200151946818613,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.009456264775413711,
+        "low": 0.003955384239108733,
+        "high": 0.01600609756097561,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        0.7891269841269821
+       ],
+       "control1": 0.016282225237449117,
+       "control4": 0.012042612320518759,
+       "event": {
+        "all": {
+         "share": 0.011192511192511193,
+         "low": 0.007236966034892483,
+         "high": 0.015702013245508732,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.010236220472440945,
+         "low": 0.004776975054345348,
+         "high": 0.01680033626901521,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.011525795828759604,
+         "low": 0.00716283998384058,
+         "high": 0.01649338391219624,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.0,
+         "low": 0.0,
+         "high": 0.0,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.011540075535039865,
+         "low": 0.007460269457750414,
+         "high": 0.01619524823428874,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.010869565217391304,
+         "low": 0.005080225577848192,
+         "high": 0.017813930521307572,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:speed_step_max": {
+    "thresholds": [
+     7.442000000000007
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.009958314034275127,
+    "event": {
+     "all": {
+      "share": 0.013024013024013023,
+      "low": 0.008858957546674777,
+      "high": 0.017657151939670643,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.010236220472440945,
+      "low": 0.0040446570723940934,
+      "high": 0.017706901524462332,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.013995609220636663,
+      "low": 0.009293994484472143,
+      "high": 0.01914465953367555,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.006756756756756757,
+      "low": 0.0,
+      "high": 0.02222636815920396,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.01321863197650021,
+      "low": 0.008976824849977062,
+      "high": 0.0180145270041552,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.010869565217391304,
+      "low": 0.004327799768724426,
+      "high": 0.018802452153799443,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.008961911874533234,
+        "low": 0.005609259703725203,
+        "high": 0.012880644305970728,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.009908536585365854,
+        "low": 0.0044742729306487695,
+        "high": 0.01605145640361082,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.008654797230464886,
+        "low": 0.0052299424932890845,
+        "high": 0.012762121613374935,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.0392156862745098,
+        "low": 0.0,
+        "high": 0.10810810810810811,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.008671065032987747,
+        "low": 0.005290780715228933,
+        "high": 0.012650827104097838,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.008668242710795903,
+        "low": 0.003578727945232734,
+        "high": 0.01474010861132661,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        6.7449999999999815
+       ],
+       "control1": 0.012017832913355302,
+       "control4": 0.011347846225104215,
+       "event": {
+        "all": {
+         "share": 0.014652014652014652,
+         "low": 0.01014896926559417,
+         "high": 0.01955136268431688,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.011023622047244094,
+         "low": 0.0047570997860338455,
+         "high": 0.018740736599915202,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.015916575192096598,
+         "low": 0.010899164453947187,
+         "high": 0.02128940330100975,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.006756756756756757,
+         "low": 0.0,
+         "high": 0.02222636815920396,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.014897188417960554,
+         "low": 0.0103697950667726,
+         "high": 0.019943652655022667,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.011705685618729096,
+         "low": 0.005037783375314861,
+         "high": 0.0198853147971231,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:turn_mean": {
+    "thresholds": [
+     19.27860317460318
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.008337193144974525,
+    "event": {
+     "all": {
+      "share": 0.008750508750508751,
+      "low": 0.005627999434925633,
+      "high": 0.012513021702838063,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.011811023622047244,
+      "low": 0.006013915385478622,
+      "high": 0.018700457317073163,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.007683863885839737,
+      "low": 0.00429403409704144,
+      "high": 0.011974463782483133,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.006756756756756757,
+      "low": 0.0,
+      "high": 0.023255813953488372,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.008812421317666807,
+      "low": 0.005617836768981647,
+      "high": 0.01265340238882873,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.011705685618729096,
+      "low": 0.0057799897153631525,
+      "high": 0.01885406241630604,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.00784167289021658,
+        "low": 0.003691146469982621,
+        "high": 0.013947132922043564,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.011432926829268292,
+        "low": 0.00468384074941452,
+        "high": 0.01988575850389229,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.0066765578635014835,
+        "low": 0.002511285091220813,
+        "high": 0.012352434320644525,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.0784313725490196,
+        "low": 0.017849310776942354,
+        "high": 0.14865583668775156,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.0071630537229029215,
+        "low": 0.0030035526421860193,
+        "high": 0.013249975324860962,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.008668242710795903,
+        "low": 0.0023884400980223384,
+        "high": 0.01685914685456949,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        17.392619047618922
+       ],
+       "control1": 0.011630160883892227,
+       "control4": 0.011811023622047244,
+       "event": {
+        "all": {
+         "share": 0.011803011803011803,
+         "low": 0.007761042401061525,
+         "high": 0.01669453086422369,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.015748031496062992,
+         "low": 0.008626776433794784,
+         "high": 0.024096385542168676,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.010428100987925357,
+         "low": 0.0061141689303572545,
+         "high": 0.01579152795710849,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.013513513513513514,
+         "low": 0.0,
+         "high": 0.03290018299058902,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.01174989509022241,
+         "low": 0.007594073652628805,
+         "high": 0.016801713227300834,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.015050167224080268,
+         "low": 0.00770416899636567,
+         "high": 0.02371884571758869,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:turn_max": {
+    "thresholds": [
+     168.12600000000003
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.01157943492357573,
+    "event": {
+     "all": {
+      "share": 0.01098901098901099,
+      "low": 0.007719586121119527,
+      "high": 0.01459105304762634,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.012598425196850394,
+      "low": 0.0068858668566575175,
+      "high": 0.018956099498176816,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.010428100987925357,
+      "low": 0.006808321414061587,
+      "high": 0.014530479839411692,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.02027027027027027,
+      "low": 0.0,
+      "high": 0.0457516339869281,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.010700797314309694,
+      "low": 0.007355992230278471,
+      "high": 0.01436781491862844,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.011705685618729096,
+      "low": 0.006113137714346576,
+      "high": 0.018081913363561016,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.011015683345780434,
+        "low": 0.007603632870013629,
+        "high": 0.014731097809629992,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.01676829268292683,
+        "low": 0.00949348326412168,
+        "high": 0.02548301004476303,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.009149357072205737,
+        "low": 0.005762097694508156,
+        "high": 0.012539040011922402,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.11764705882352941,
+        "low": 0.02631578947368421,
+        "high": 0.22227891156462554,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.00999057492931197,
+        "low": 0.006577556268385994,
+        "high": 0.013555155972663222,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.01260835303388495,
+        "low": 0.006177249228096686,
+        "high": 0.020423077518087324,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        168.98999999999995
+       ],
+       "control1": 0.009304128707113783,
+       "control4": 0.010189902732746642,
+       "event": {
+        "all": {
+         "share": 0.010378510378510378,
+         "low": 0.0071570134405325924,
+         "high": 0.013958919072948325,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.012598425196850394,
+         "low": 0.0068858668566575175,
+         "high": 0.018956099498176816,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.009604829857299671,
+         "low": 0.006089479852452324,
+         "high": 0.013690978958124657,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.02027027027027027,
+         "low": 0.0,
+         "high": 0.0457516339869281,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.010071338648762064,
+         "low": 0.006742440663610314,
+         "high": 0.01356236746955198,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.011705685618729096,
+         "low": 0.006113137714346576,
+         "high": 0.018081913363561016,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:turn_median": {
+    "thresholds": [
+     10.742000000000006
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.013200555812876331,
+    "event": {
+     "all": {
+      "share": 0.008954008954008955,
+      "low": 0.005834384499651254,
+      "high": 0.012443374237224266,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.007874015748031496,
+      "low": 0.0031495443478691833,
+      "high": 0.013611267515147619,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.009330406147091108,
+      "low": 0.005678766304771611,
+      "high": 0.013523692337936958,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.009232060428031893,
+      "low": 0.006014008548900441,
+      "high": 0.012851080611958676,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.008361204013377926,
+      "low": 0.0033331946755407655,
+      "high": 0.01442759285947229,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.006721433905899925,
+        "low": 0.0038347978246800318,
+        "high": 0.0102585241732331,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.006097560975609756,
+        "low": 0.0015048908954100827,
+        "high": 0.012196992368696683,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.006923837784371909,
+        "low": 0.003938849456639016,
+        "high": 0.0105,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.006786050895381715,
+        "low": 0.003874955888974069,
+        "high": 0.010354339360544999,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.006304176516942475,
+        "low": 0.001552764914782994,
+        "high": 0.012608535292983157,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        9.34499999999999
+       ],
+       "control1": 0.013568521031207599,
+       "control4": 0.019453450671607225,
+       "event": {
+        "all": {
+         "share": 0.013838013838013839,
+         "low": 0.009481983080582668,
+         "high": 0.018500179213169935,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.012598425196850394,
+         "low": 0.006404740405743125,
+         "high": 0.020108549071407085,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.014270032930845226,
+         "low": 0.009272005341869467,
+         "high": 0.020078389957201064,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.0,
+         "low": 0.0,
+         "high": 0.0,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.014267729752412925,
+         "low": 0.00978918240490925,
+         "high": 0.019070087458454846,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.013377926421404682,
+         "low": 0.006819251652425546,
+         "high": 0.021361127123429482,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:implied_speed_range": {
+    "thresholds": [
+     12.315068293376012
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.012274201018990273,
+    "event": {
+     "all": {
+      "share": 0.08099308099308099,
+      "low": 0.07075247755723522,
+      "high": 0.09211249913510589,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.08740157480314961,
+      "low": 0.0678806074136226,
+      "high": 0.10878197080471654,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.0787596048298573,
+      "low": 0.06757489552956739,
+      "high": 0.09036060643011014,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.05245488879563575,
+      "low": 0.04481465362740362,
+      "high": 0.06073340367752912,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.030936454849498328,
+      "low": 0.019951717154745675,
+      "high": 0.043654261165435596,
+      "empty_draws": 0
+     }
+    },
+    "responds": true,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.03435399551904406,
+        "low": 0.027356581039425672,
+        "high": 0.04180610304003469,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.05030487804878049,
+        "low": 0.036652802708579596,
+        "high": 0.06576063478183927,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.029179030662710187,
+        "low": 0.022326526637144923,
+        "high": 0.03707671508689699,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.025070688030160226,
+        "low": 0.01912043119625833,
+        "high": 0.0315989536110918,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.018124507486209612,
+        "low": 0.01070730390454271,
+        "high": 0.026058631921824105,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        99.8637640296715
+       ],
+       "control1": 0.0,
+       "control4": 0.0002315886984715146,
+       "event": {
+        "all": {
+         "share": 0.033577533577533576,
+         "low": 0.02759138454374558,
+         "high": 0.04016097523246849,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.05826771653543307,
+         "low": 0.041388308525689144,
+         "high": 0.0771660978843783,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.024972557628979142,
+         "low": 0.019812412927781832,
+         "high": 0.030735991326478633,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 1.0,
+         "low": 1.0,
+         "high": 1.0,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.0035669324381032313,
+         "low": 0.002074635048266076,
+         "high": 0.005374235140365799,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.0,
+         "low": 0.0,
+         "high": 0.0,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:path_over_net": {
+    "thresholds": [
+     8.030697339900014
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.015053265400648448,
+    "event": {
+     "all": {
+      "share": 0.03093203093203093,
+      "low": 0.024488465864167107,
+      "high": 0.03764128988687641,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.06141732283464567,
+      "low": 0.044740413513130774,
+      "high": 0.07993887147335423,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.02030735455543359,
+      "low": 0.014771328958162428,
+      "high": 0.026110349457282245,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.7094594594594594,
+      "low": 0.6233743995730296,
+      "high": 0.7861280764896209,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.009861519093579522,
+      "low": 0.006074519153151075,
+      "high": 0.014019834572200351,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.011705685618729096,
+      "low": 0.005321547898185846,
+      "high": 0.019065990563299683,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.01549663928304705,
+        "low": 0.01116418939514636,
+        "high": 0.020520038510092712,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.03277439024390244,
+        "low": 0.021131279236751933,
+        "high": 0.0455231970188125,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.009891196834817012,
+        "low": 0.006042698397539833,
+        "high": 0.014261497009893936,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.6862745098039216,
+        "low": 0.5404885654885655,
+        "high": 0.82,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.009048067860508954,
+        "low": 0.005470485549142808,
+        "high": 0.013325949113719591,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.008668242710795903,
+        "low": 0.0033610630181720932,
+        "high": 0.015188153477218224,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        12.512934938936974
+       ],
+       "control1": 0.005621244427214576,
+       "control4": 0.00810560444650301,
+       "event": {
+        "all": {
+         "share": 0.01933251933251933,
+         "low": 0.014630890288785026,
+         "high": 0.024699244125139044,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.047244094488188976,
+         "low": 0.03197162857948935,
+         "high": 0.06494809222358056,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.009604829857299671,
+         "low": 0.006037164000400996,
+         "high": 0.013569836294214767,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.4797297297297297,
+         "low": 0.38460144927536233,
+         "high": 0.5677495705287268,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.005035669324381032,
+         "low": 0.002741922066298086,
+         "high": 0.007674509728674451,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.005852842809364548,
+         "low": 0.001540218753760086,
+         "high": 0.011812358200987581,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:distinct_speeds": {
+    "thresholds": [
+     42.0
+    ],
+    "control1": 0.00872262066291917,
+    "control4": 0.008337193144974525,
+    "event": {
+     "all": {
+      "share": 0.008547008547008548,
+      "low": 0.00597960031523488,
+      "high": 0.011349674958737689,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.007874015748031496,
+      "low": 0.0032571965784804428,
+      "high": 0.013072272789023228,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.008781558726673985,
+      "low": 0.005755889910521793,
+      "high": 0.01215403464232794,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.008812421317666807,
+      "low": 0.006165909120631784,
+      "high": 0.011707358814083465,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.008361204013377926,
+      "low": 0.0034811368477405276,
+      "high": 0.013857013060306355,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.009148618371919343,
+        "low": 0.006127864791480402,
+        "high": 0.012486106203709622,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.007621951219512195,
+        "low": 0.003044082157056791,
+        "high": 0.013236183817789406,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.009643916913946587,
+        "low": 0.006355319616429481,
+        "high": 0.013397522218782426,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.009236569274269557,
+        "low": 0.006186647864669091,
+        "high": 0.012597083324352866,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.007880220646178092,
+        "low": 0.0031495443478691833,
+        "high": 0.013754045307443365,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        42.0
+       ],
+       "control1": 0.00872262066291917,
+       "control4": 0.008337193144974525,
+       "event": {
+        "all": {
+         "share": 0.008547008547008548,
+         "low": 0.00597960031523488,
+         "high": 0.011349674958737689,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.007874015748031496,
+         "low": 0.0032571965784804428,
+         "high": 0.013072272789023228,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.008781558726673985,
+         "low": 0.005755889910521793,
+         "high": 0.01215403464232794,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.0,
+         "low": 0.0,
+         "high": 0.0,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.008812421317666807,
+         "low": 0.006165909120631784,
+         "high": 0.011707358814083465,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.008361204013377926,
+         "low": 0.0034811368477405276,
+         "high": 0.013857013060306355,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:speed_line_residual": {
+    "thresholds": [
+     2.8582654265232663
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.007642427049559981,
+    "event": {
+     "all": {
+      "share": 0.012617012617012617,
+      "low": 0.009115411231290851,
+      "high": 0.016532422654358423,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.011023622047244094,
+      "low": 0.005217910116147222,
+      "high": 0.018151847741995984,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.013172338090010977,
+      "low": 0.0091198662836619,
+      "high": 0.017779182631182916,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.013008812421317666,
+      "low": 0.009395331104693745,
+      "high": 0.017044471303929096,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.011705685618729096,
+      "low": 0.0055754839744407555,
+      "high": 0.019280343319222064,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.008401792382374906,
+        "low": 0.005147694957378775,
+        "high": 0.011835183467625061,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.012195121951219513,
+        "low": 0.006363478444759978,
+        "high": 0.018838304552590265,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.0071711177052423344,
+        "low": 0.004023151979369142,
+        "high": 0.01087827045510787,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.058823529411764705,
+        "low": 0.0,
+        "high": 0.1346153846153846,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.007917059377945335,
+        "low": 0.004729326548761126,
+        "high": 0.011444371039437686,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.01024428684003152,
+        "low": 0.004872909740525824,
+        "high": 0.01662806809184481,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        2.699065462687115
+       ],
+       "control1": 0.01143632486916069,
+       "control4": 0.009726725335803613,
+       "event": {
+        "all": {
+         "share": 0.014245014245014245,
+         "low": 0.010371763894958778,
+         "high": 0.01843429509294931,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.012598425196850394,
+         "low": 0.006303928516292713,
+         "high": 0.019717648145190263,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.014818880351262349,
+         "low": 0.010331357035562443,
+         "high": 0.019558262717824928,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.0,
+         "low": 0.0,
+         "high": 0.0,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.014687368862778011,
+         "low": 0.01069133726666801,
+         "high": 0.01897319834592346,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.013377926421404682,
+         "low": 0.0066609771945453115,
+         "high": 0.020967877246157177,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "rule:speed_change_lag1": {
+    "thresholds": [
+     1.7919785324862523
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.009495136637332098,
+    "event": {
+     "all": {
+      "share": 0.009157509157509158,
+      "low": 0.006352909607779937,
+      "high": 0.012280462710887381,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.006299212598425197,
+      "low": 0.0016417682559326256,
+      "high": 0.011802662391010188,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.010153677277716796,
+      "low": 0.006767504658318565,
+      "high": 0.013809986616717998,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.006756756756756757,
+      "low": 0.0,
+      "high": 0.023255813953488372,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.009232060428031893,
+      "low": 0.006394104171055404,
+      "high": 0.012497439049375128,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.006688963210702341,
+      "low": 0.0017375817525822955,
+      "high": 0.012522180023425457,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.008401792382374906,
+        "low": 0.005997357102647086,
+        "high": 0.01096251841557385,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.007621951219512195,
+        "low": 0.003074440052312319,
+        "high": 0.012253036241408022,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.008654797230464886,
+        "low": 0.005926806217926343,
+        "high": 0.011668296831320554,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.008482563619227144,
+        "low": 0.006067962441702059,
+        "high": 0.011084268332307157,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.007880220646178092,
+        "low": 0.0031821797931583136,
+        "high": 0.012738853503184714,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        1.7804638164350883
+       ],
+       "control1": 0.012211668928086838,
+       "control4": 0.01157943492357573,
+       "event": {
+        "all": {
+         "share": 0.010582010582010581,
+         "low": 0.007597224432203255,
+         "high": 0.013780584413988212,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.007874015748031496,
+         "low": 0.0031150229291228883,
+         "high": 0.013606671584296362,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.011525795828759604,
+         "low": 0.008049300601216131,
+         "high": 0.015238437821171633,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.006756756756756757,
+         "low": 0.0,
+         "high": 0.023255813953488372,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.010700797314309694,
+         "low": 0.007698132229499845,
+         "high": 0.014029003488516961,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.008361204013377926,
+         "low": 0.003308382834767321,
+         "high": 0.014481301862944437,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "TREE_B": {
+    "thresholds": [
+     -2.033582959144206,
+     -2.1514474002656754,
+     -1.737380712417939,
+     -1.888013507030364,
+     -2.0937029957854842
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.013478462251042149,
+    "event": {
+     "all": {
+      "share": 0.07065527065527065,
+      "low": 0.06156576625969115,
+      "high": 0.08024704225352111,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.08755905511811024,
+      "low": 0.06881132161192133,
+      "high": 0.10688602881657762,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.06476399560922064,
+      "low": 0.055957443891395765,
+      "high": 0.07530935511448254,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.9986486486486488,
+      "low": 0.9953106398809525,
+      "high": 1.0,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.041838019303399074,
+      "low": 0.03581146930569621,
+      "high": 0.0487311184575658,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.03110367892976589,
+      "low": 0.02190054851769623,
+      "high": 0.04192740193226958,
+      "empty_draws": 0
+     }
+    },
+    "responds": true,
+    "zero_fallback": false,
+    "per_seed": {
+     "control4": [
+      0.01366373320981936,
+      0.01412691060676239,
+      0.012737378415933302,
+      0.012737378415933302,
+      0.01412691060676239
+     ],
+     "event": {
+      "all": [
+       0.06939356939356939,
+       0.07285307285307285,
+       0.06919006919006919,
+       0.0704110704110704,
+       0.07142857142857142
+      ],
+      "late": [
+       0.08740157480314961,
+       0.08582677165354331,
+       0.08740157480314961,
+       0.08740157480314961,
+       0.08976377952755905
+      ],
+      "early": [
+       0.06311745334796927,
+       0.06833150384193194,
+       0.0628430296377607,
+       0.06448957189901207,
+       0.0650384193194292
+      ],
+      "jump": [
+       0.9932432432432432,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "no_jump": [
+       0.04070499370541335,
+       0.04406210658833403,
+       0.040285354595048256,
+       0.04154427192614352,
+       0.04259336970205623
+      ],
+      "no_jump_late": [
+       0.030936454849498328,
+       0.029264214046822744,
+       0.030936454849498328,
+       0.030936454849498328,
+       0.033444816053511704
+      ]
+     },
+     "extra": {
+      "next_day": [
+       0.03211351755041075,
+       0.03323375653472741,
+       0.03080657206870799,
+       0.0330470500373413,
+       0.030059746079163556
+      ]
+     }
+    },
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.0318521284540702,
+        "low": 0.026456786146676674,
+        "high": 0.03745251008121653,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.0486280487804878,
+        "low": 0.03529388495904691,
+        "high": 0.06295635727441405,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.026409495548961423,
+        "low": 0.02116091932229065,
+        "high": 0.03243956192994948,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.022544769085768142,
+        "low": 0.01806264508558455,
+        "high": 0.027433379100885905,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.016390858944050433,
+        "low": 0.010031347962382446,
+        "high": 0.02311477469313782,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        2.419349378608085,
+        2.948804919486376,
+        3.424694028175212,
+        3.654997322838593,
+        2.091841759028496
+       ],
+       "control1": 0.0005815080441946114,
+       "control4": 0.0008337193144974525,
+       "event": {
+        "all": {
+         "share": 0.015832315832315834,
+         "low": 0.012545662136532658,
+         "high": 0.01945466564784185,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.02220472440944882,
+         "low": 0.01455111581084404,
+         "high": 0.030865261087786103,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.013611416026344676,
+         "low": 0.01039972077809382,
+         "high": 0.017217179055113274,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.25540540540540546,
+         "low": 0.19396777586536626,
+         "high": 0.3196727521112767,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.00839278220730172,
+         "low": 0.006323116360785965,
+         "high": 0.010825098621091147,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.0028428093645484947,
+         "low": 0.001004142154549554,
+         "high": 0.005184647860246664,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "TREE_B2": {
+    "thresholds": [
+     2.3017995245580054,
+     2.4292564061347117,
+     2.33912407942316,
+     2.2142674038870793,
+     2.2957841331214506
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.006206577119036591,
+    "event": {
+     "all": {
+      "share": 0.008791208791208791,
+      "low": 0.006510955046515246,
+      "high": 0.011199895801831844,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.005826771653543308,
+      "low": 0.0026796333739704443,
+      "high": 0.009775509628807124,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.00982436882546652,
+      "low": 0.007066159526825498,
+      "high": 0.012761423477770975,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.0527027027027027,
+      "low": 0.01804226082447498,
+      "high": 0.09360119047619041,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.007427612253462022,
+      "low": 0.00534105795017908,
+      "high": 0.009671151352936367,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.006187290969899666,
+      "low": 0.0028615933201360344,
+      "high": 0.010313925840241624,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "per_seed": {
+     "control4": [
+      0.006252894858730894,
+      0.006716072255673923,
+      0.005094951366373321,
+      0.007179249652616952,
+      0.005789717461787865
+     ],
+     "event": {
+      "all": [
+       0.009361009361009361,
+       0.007733007733007733,
+       0.008547008547008548,
+       0.009361009361009361,
+       0.008954008954008955
+      ],
+      "late": [
+       0.006299212598425197,
+       0.005511811023622047,
+       0.004724409448818898,
+       0.006299212598425197,
+       0.006299212598425197
+      ],
+      "early": [
+       0.010428100987925357,
+       0.008507135016465422,
+       0.009879253567508232,
+       0.010428100987925357,
+       0.009879253567508232
+      ],
+      "jump": [
+       0.05405405405405406,
+       0.04054054054054054,
+       0.060810810810810814,
+       0.0472972972972973,
+       0.060810810810810814
+      ],
+      "no_jump": [
+       0.007973143096936634,
+       0.006714225765841376,
+       0.0069240453210239195,
+       0.008182962652119178,
+       0.007343684431389006
+      ],
+      "no_jump_late": [
+       0.006688963210702341,
+       0.005852842809364548,
+       0.005016722408026756,
+       0.006688963210702341,
+       0.006688963210702341
+      ]
+     },
+     "extra": {
+      "next_day": [
+       0.007094846900672144,
+       0.005601194921583271,
+       0.007094846900672144,
+       0.008028379387602688,
+       0.008215085884988798
+      ]
+     }
+    },
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.007206870799103809,
+        "low": 0.005412515216634436,
+        "high": 0.009231455896702916,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.009603658536585367,
+        "low": 0.005498489760242523,
+        "high": 0.01421483378544991,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.006429277942631058,
+        "low": 0.004487242758777985,
+        "high": 0.008580372330372328,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.0196078431372549,
+        "low": 0.0,
+        "high": 0.06384694577899784,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.007087653157398681,
+        "low": 0.0052829136564494636,
+        "high": 0.009064028271089852,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.009141055949566589,
+        "low": 0.005180494894073395,
+        "high": 0.01376781170795921,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        2.0840317097518817,
+        2.111559393344283,
+        2.124432219946545,
+        2.1207137207155338,
+        2.1660740785802632
+       ],
+       "control1": 0.014188796278348518,
+       "control4": 0.008012968967114403,
+       "event": {
+        "all": {
+         "share": 0.011843711843711845,
+         "low": 0.009077153937586757,
+         "high": 0.014750861236148511,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.010236220472440945,
+         "low": 0.005604439408912529,
+         "high": 0.015912384684131305,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.012403951701427005,
+         "low": 0.009262907969035117,
+         "high": 0.015830011897500315,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.058108108108108104,
+         "low": 0.020586349924585218,
+         "high": 0.10290125240847779,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.010407049937054134,
+         "low": 0.007837410579230498,
+         "high": 0.013293398459891229,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.010869565217391304,
+         "low": 0.005941988347602812,
+         "high": 0.016972338456807408,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "CNN_B2": {
+    "thresholds": [
+     2.06160569190979,
+     2.594970941543579,
+     2.145798444747925,
+     2.4345035552978516,
+     2.2963624000549316
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.010050949513663733,
+    "event": {
+     "all": {
+      "share": 0.02144892144892145,
+      "low": 0.018237403821540137,
+      "high": 0.024689572971656484,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.03307086614173228,
+      "low": 0.02543407856428223,
+      "high": 0.04143005923342558,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.017398463227222834,
+      "low": 0.01450717269533166,
+      "high": 0.020392262746039218,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.33378378378378376,
+      "low": 0.3046352521650535,
+      "high": 0.36197482279296694,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.01174989509022241,
+      "low": 0.009464723147263293,
+      "high": 0.01414506107338238,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.011872909698996655,
+      "low": 0.007625636147639939,
+      "high": 0.016330050505050504,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "per_seed": {
+     "control4": [
+      0.008800370541917554,
+      0.00856878184344604,
+      0.011347846225104215,
+      0.012968967114404817,
+      0.00856878184344604
+     ],
+     "event": {
+      "all": [
+       0.013024013024013023,
+       0.031135531135531136,
+       0.030321530321530323,
+       0.02096052096052096,
+       0.011803011803011803
+      ],
+      "late": [
+       0.014960629921259842,
+       0.050393700787401574,
+       0.051181102362204724,
+       0.031496062992125984,
+       0.01732283464566929
+      ],
+      "early": [
+       0.01234906695938529,
+       0.02442371020856202,
+       0.02305159165751921,
+       0.01728869374313941,
+       0.009879253567508232
+      ],
+      "jump": [
+       0.05405405405405406,
+       0.6351351351351351,
+       0.5675675675675675,
+       0.3310810810810811,
+       0.08108108108108109
+      ],
+      "no_jump": [
+       0.01174989509022241,
+       0.012379353755770038,
+       0.013638271086865297,
+       0.011330255979857323,
+       0.009651699538396978
+      ],
+      "no_jump_late": [
+       0.01254180602006689,
+       0.011705685618729096,
+       0.013377926421404682,
+       0.008361204013377926,
+       0.013377926421404682
+      ]
+     },
+     "extra": {
+      "next_day": [
+       0.007094846900672144,
+       0.014002987303958178,
+       0.014749813293502613,
+       0.013069454817027632,
+       0.008775205377147125
+      ]
+     }
+    },
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.011538461538461539,
+        "low": 0.009444571183370404,
+        "high": 0.013770752000060733,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.022103658536585365,
+        "low": 0.015891765202304512,
+        "high": 0.028440061490648493,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.00811078140454995,
+        "low": 0.006226140709666569,
+        "high": 0.010195157548789385,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.35294117647058815,
+        "low": 0.30221768707482993,
+        "high": 0.4,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.00825636192271442,
+        "low": 0.006542341558254744,
+        "high": 0.010125207841110163,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.009929078014184398,
+        "low": 0.006111090885217723,
+        "high": 0.014162720535187245,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        1.8538806438446045,
+        3.000971555709839,
+        2.591236114501953,
+        2.762697696685791,
+        2.2089877128601074
+       ],
+       "control1": 0.008683853459972862,
+       "control4": 0.007920333487725799,
+       "event": {
+        "all": {
+         "share": 0.01868131868131868,
+         "low": 0.01574243440561313,
+         "high": 0.021670215655122903,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.030236220472440945,
+         "low": 0.022752216358692946,
+         "high": 0.03860592143834277,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.01465422612513721,
+         "low": 0.012062940886239683,
+         "high": 0.017341948612316305,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.3297297297297297,
+         "low": 0.2993929618768329,
+         "high": 0.3592833584168561,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.00902224087284935,
+         "low": 0.007124010377112796,
+         "high": 0.010994822249828505,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.008862876254180602,
+         "low": 0.005374456200948779,
+         "high": 0.012954914533491823,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "TREE_C": {
+    "thresholds": [
+     1.7631690239698152,
+     1.7074055591865185,
+     1.7723534419795537,
+     1.7115796777343515,
+     1.916639367214213
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.011208893006021306,
+    "event": {
+     "all": {
+      "share": 0.014652014652014652,
+      "low": 0.011960042611584575,
+      "high": 0.017547263978587177,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.013543307086614173,
+      "low": 0.008782742681047766,
+      "high": 0.018879808380707942,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.015038419319429197,
+      "low": 0.011771247997049926,
+      "high": 0.018636959407942067,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.008108108108108109,
+      "low": 0.0012336438234641827,
+      "high": 0.01904761904761905,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.014855224506924045,
+      "low": 0.01210836900030984,
+      "high": 0.017808074347801833,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.013879598662207358,
+      "low": 0.00887029288702929,
+      "high": 0.019588798654690126,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "per_seed": {
+     "control4": [
+      0.012042612320518759,
+      0.012505789717461788,
+      0.012968967114404817,
+      0.009958314034275127,
+      0.00856878184344604
+     ],
+     "event": {
+      "all": [
+       0.014652014652014652,
+       0.01628001628001628,
+       0.013838013838013839,
+       0.015466015466015465,
+       0.013024013024013023
+      ],
+      "late": [
+       0.014173228346456693,
+       0.014173228346456693,
+       0.012598425196850394,
+       0.014960629921259842,
+       0.011811023622047244
+      ],
+      "early": [
+       0.014818880351262349,
+       0.017014270032930844,
+       0.014270032930845226,
+       0.015642151481888036,
+       0.01344676180021954
+      ],
+      "jump": [
+       0.0,
+       0.013513513513513514,
+       0.013513513513513514,
+       0.006756756756756757,
+       0.006756756756756757
+      ],
+      "no_jump": [
+       0.015107007973143098,
+       0.016365925304238357,
+       0.013848090642047839,
+       0.015736466638690726,
+       0.01321863197650021
+      ],
+      "no_jump_late": [
+       0.015050167224080268,
+       0.013377926421404682,
+       0.01254180602006689,
+       0.01588628762541806,
+       0.01254180602006689
+      ]
+     },
+     "extra": {
+      "next_day": [
+       0.012509335324869305,
+       0.014189693801344288,
+       0.012135922330097087,
+       0.012135922330097087,
+       0.011015683345780434
+      ]
+     }
+    },
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.012397311426437642,
+        "low": 0.009912416568745044,
+        "high": 0.015112819595772656,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.010670731707317074,
+        "low": 0.006461405821911739,
+        "high": 0.015781591488211462,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.012957467853610289,
+        "low": 0.009957799989267175,
+        "high": 0.016181438277054764,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.00392156862745098,
+        "low": 0.0,
+        "high": 0.012244897959183675,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.012478793590951933,
+        "low": 0.009964217826343413,
+        "high": 0.015237133867595615,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.010874704491725768,
+        "low": 0.006496394209218345,
+        "high": 0.01609062825162985,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        1.8812568872256066,
+        1.9272167737918098,
+        1.879048346180715,
+        1.865130873460454,
+        2.0340330826870785
+       ],
+       "control1": 0.007792207792207793,
+       "control4": 0.008707735062528947,
+       "event": {
+        "all": {
+         "share": 0.010704110704110705,
+         "low": 0.008442729515380063,
+         "high": 0.013176946798179087,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.008818897637795276,
+         "low": 0.005208796728133746,
+         "high": 0.012981362107623318,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.011361141602634467,
+         "low": 0.008589582980431651,
+         "high": 0.01446687824463442,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.002702702702702703,
+         "low": 0.0,
+         "high": 0.009196731114211673,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.010952580780528746,
+         "low": 0.008602521123380379,
+         "high": 0.013460388579847934,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.009364548494983279,
+         "low": 0.005514941184606777,
+         "high": 0.013783063139931735,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "CNN_C": {
+    "thresholds": [
+     1.9709103107452393,
+     2.697406053543091,
+     2.3523647785186768,
+     2.6356661319732666,
+     2.0875000953674316
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.011857341361741547,
+    "event": {
+     "all": {
+      "share": 0.020105820105820106,
+      "low": 0.017173520475435213,
+      "high": 0.023274931746034077,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.02614173228346457,
+      "low": 0.020169628680186243,
+      "high": 0.0327247650672579,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.018002195389681667,
+      "low": 0.01464307912651992,
+      "high": 0.021538060744910183,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.2378378378378378,
+      "low": 0.20844776995305164,
+      "high": 0.267124309957064,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.013344523709609738,
+      "low": 0.010873922864092833,
+      "high": 0.016041557606840607,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.012207357859531774,
+      "low": 0.008333163265306122,
+      "high": 0.016526282217363703,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "per_seed": {
+     "control4": [
+      0.01366373320981936,
+      0.0111162575266327,
+      0.010884668828161186,
+      0.012042612320518759,
+      0.01157943492357573
+     ],
+     "event": {
+      "all": [
+       0.013634513634513635,
+       0.02726902726902727,
+       0.014855514855514855,
+       0.029304029304029304,
+       0.015466015466015465
+      ],
+      "late": [
+       0.007874015748031496,
+       0.03622047244094488,
+       0.015748031496062992,
+       0.05669291338582677,
+       0.014173228346456693
+      ],
+      "early": [
+       0.015642151481888036,
+       0.024149286498353458,
+       0.014544456641053787,
+       0.019758507135016465,
+       0.015916575192096598
+      ],
+      "jump": [
+       0.10135135135135136,
+       0.3310810810810811,
+       0.08108108108108109,
+       0.6148648648648649,
+       0.060810810810810814
+      ],
+      "no_jump": [
+       0.010910616869492237,
+       0.017834662190516156,
+       0.012798992866135124,
+       0.011120436424674779,
+       0.014057910197230381
+      ],
+      "no_jump_late": [
+       0.006688963210702341,
+       0.01588628762541806,
+       0.010869565217391304,
+       0.015050167224080268,
+       0.01254180602006689
+      ]
+     },
+     "extra": {
+      "next_day": [
+       0.009148618371919343,
+       0.013816280806572068,
+       0.008775205377147125,
+       0.013816280806572068,
+       0.012696041822255415
+      ]
+     }
+    },
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.011650485436893204,
+        "low": 0.00955713751688553,
+        "high": 0.013899952126863603,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.01951219512195122,
+        "low": 0.014222788915227963,
+        "high": 0.025680153875821423,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.009099901088031652,
+        "low": 0.007124962889658586,
+        "high": 0.01129670876533476,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.26666666666666666,
+        "low": 0.2,
+        "high": 0.331710088691796,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.009198868991517437,
+        "low": 0.007425101676346029,
+        "high": 0.011117854617309146,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.010717100078802208,
+        "low": 0.0071427270835501,
+        "high": 0.014545527214591963,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        1.9179363250732422,
+        3.0221943855285645,
+        2.232469320297241,
+        3.1454014778137207,
+        2.2375762462615967
+       ],
+       "control1": 0.00825741422756348,
+       "control4": 0.009865678554886523,
+       "event": {
+        "all": {
+         "share": 0.017216117216117217,
+         "low": 0.014459143086487323,
+         "high": 0.02012682288326267,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.02456692913385827,
+         "low": 0.01885057471264368,
+         "high": 0.030834523574695585,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.014654226125137214,
+         "low": 0.01166067974578613,
+         "high": 0.01791654870115292,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.23513513513513512,
+         "low": 0.20533245033112582,
+         "high": 0.2644306340515719,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.010449013848090641,
+         "low": 0.008269372904263236,
+         "high": 0.01279439526320231,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.010535117056856188,
+         "low": 0.0068853505623290585,
+         "high": 0.014585328342086387,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "TREE_D": {
+    "thresholds": [
+     1.0898348243447231,
+     1.2086944388711072,
+     1.0601078327447726,
+     1.1772731443431708,
+     1.2816764781199772
+    ],
+    "control1": 0.010079472766039932,
+    "control4": 0.011301528485409912,
+    "event": {
+     "all": {
+      "share": 0.055840455840455834,
+      "low": 0.04842123601950101,
+      "high": 0.06391804664701556,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.07322834645669292,
+      "low": 0.05692842828032845,
+      "high": 0.09173944605762786,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.049780461031833145,
+      "low": 0.04250882058375968,
+      "high": 0.05740750081748372,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.7864864864864866,
+      "low": 0.7278883219954649,
+      "high": 0.8433121019108278,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.0331514897188418,
+      "low": 0.02829456445082931,
+      "high": 0.038056370275945516,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.021906354515050165,
+      "low": 0.014633838901414224,
+      "high": 0.030405678086752853,
+      "empty_draws": 0
+     }
+    },
+    "responds": true,
+    "zero_fallback": false,
+    "per_seed": {
+     "control4": [
+      0.01157943492357573,
+      0.012042612320518759,
+      0.010189902732746642,
+      0.012968967114404817,
+      0.009726725335803613
+     ],
+     "event": {
+      "all": [
+       0.053927553927553926,
+       0.054945054945054944,
+       0.06145706145706146,
+       0.05982905982905983,
+       0.049043549043549045
+      ],
+      "late": [
+       0.06692913385826772,
+       0.07007874015748032,
+       0.08031496062992126,
+       0.07795275590551182,
+       0.07086614173228346
+      ],
+      "early": [
+       0.04939626783754116,
+       0.049670691547749724,
+       0.054884742041712405,
+       0.05351262349066959,
+       0.04143798024149287
+      ],
+      "jump": [
+       0.7027027027027027,
+       0.75,
+       0.9256756756756757,
+       0.9324324324324325,
+       0.6216216216216216
+      ],
+      "no_jump": [
+       0.03378094838438943,
+       0.03336130927402434,
+       0.0346202266051196,
+       0.03273185060847671,
+       0.03126311372219891
+      ],
+      "no_jump_late": [
+       0.020903010033444816,
+       0.01839464882943144,
+       0.024247491638795988,
+       0.021739130434782608,
+       0.024247491638795988
+      ]
+     },
+     "extra": {
+      "next_day": [
+       0.0268857356235997,
+       0.028005974607916356,
+       0.03155339805825243,
+       0.029873039581777446,
+       0.02744585511575803
+      ]
+     }
+    },
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.02875280059746079,
+        "low": 0.023668963004469783,
+        "high": 0.03382869030390738,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.04496951219512194,
+        "low": 0.03227200930877401,
+        "high": 0.059166860739575125,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.02349159248269041,
+        "low": 0.018723526121274675,
+        "high": 0.028761425111922475,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.9019607843137255,
+        "low": 0.8235294117647058,
+        "high": 0.9652215719063546,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.020358152686145145,
+        "low": 0.016508079514439607,
+        "high": 0.024570041285975844,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.014657210401891253,
+        "low": 0.009060878081681524,
+        "high": 0.021544572105100288,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        2.4987504122167903,
+        2.3925105364769825,
+        3.1632335313531423,
+        3.098263753014606,
+        2.350022043043475
+       ],
+       "control1": 0.0009691800736576856,
+       "control4": 0.001760074108383511,
+       "event": {
+        "all": {
+         "share": 0.019413919413919414,
+         "low": 0.015649974392163677,
+         "high": 0.023766065241282552,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.030866141732283463,
+         "low": 0.021772879739444112,
+         "high": 0.04161696084095728,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.015422612513721186,
+         "low": 0.012035874385423697,
+         "high": 0.019183482015767257,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.3256756756756757,
+         "low": 0.2621107303491112,
+         "high": 0.38919279279279273,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.009903483004616031,
+         "low": 0.007614452083855356,
+         "high": 0.01255507465126503,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.004013377926421404,
+         "low": 0.0015316880872664437,
+         "high": 0.007259637990358713,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "TREE_E": {
+    "thresholds": [
+     1.7456403937925964,
+     1.8365774085734403,
+     1.7773850302728016,
+     1.9052780365166575,
+     1.7696033621208986
+    ],
+    "control1": 0.01007947276603993,
+    "control4": 0.009263547938860583,
+    "event": {
+     "all": {
+      "share": 0.011273911273911275,
+      "low": 0.008987144810970774,
+      "high": 0.013728658392495607,
+      "empty_draws": 0
+     },
+     "late": {
+      "share": 0.009133858267716536,
+      "low": 0.005099777605384991,
+      "high": 0.013881596011946367,
+      "empty_draws": 0
+     },
+     "early": {
+      "share": 0.012019758507135018,
+      "low": 0.009166589469539944,
+      "high": 0.015149860427510821,
+      "empty_draws": 0
+     },
+     "jump": {
+      "share": 0.03648648648648648,
+      "low": 0.012498059006211181,
+      "high": 0.06536483445837349,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.01049097775912715,
+      "low": 0.008213975170960352,
+      "high": 0.012979639176377084,
+      "empty_draws": 0
+     },
+     "no_jump_late": {
+      "share": 0.009698996655518396,
+      "low": 0.005423507508065284,
+      "high": 0.014777625670791808,
+      "empty_draws": 0
+     }
+    },
+    "responds": false,
+    "zero_fallback": false,
+    "per_seed": {
+     "control4": [
+      0.010421491431218156,
+      0.009726725335803613,
+      0.009958314034275127,
+      0.008337193144974525,
+      0.007874015748031496
+     ],
+     "event": {
+      "all": [
+       0.01221001221001221,
+       0.011803011803011803,
+       0.012006512006512007,
+       0.009768009768009768,
+       0.010582010582010581
+      ],
+      "late": [
+       0.008661417322834646,
+       0.008661417322834646,
+       0.010236220472440945,
+       0.007874015748031496,
+       0.010236220472440945
+      ],
+      "early": [
+       0.01344676180021954,
+       0.012897914379802415,
+       0.012623490669593854,
+       0.010428100987925357,
+       0.010702524698133918
+      ],
+      "jump": [
+       0.0472972972972973,
+       0.04054054054054054,
+       0.04054054054054054,
+       0.02702702702702703,
+       0.02702702702702703
+      ],
+      "no_jump": [
+       0.011120436424674779,
+       0.010910616869492237,
+       0.011120436424674779,
+       0.009232060428031893,
+       0.010071338648762064
+      ],
+      "no_jump_late": [
+       0.00919732441471572,
+       0.00919732441471572,
+       0.010869565217391304,
+       0.008361204013377926,
+       0.010869565217391304
+      ]
+     },
+     "extra": {
+      "next_day": [
+       0.008775205377147125,
+       0.009335324869305451,
+       0.009522031366691561,
+       0.009148618371919343,
+       0.010455563853622106
+      ]
+     }
+    },
+    "extra": {
+     "next_day": {
+      "shares": {
+       "all": {
+        "share": 0.009447348767737118,
+        "low": 0.007391991825100169,
+        "high": 0.011786886623999075,
+        "empty_draws": 0
+       },
+       "late": {
+        "share": 0.01051829268292683,
+        "low": 0.0059213190016653,
+        "high": 0.015769063265741873,
+        "empty_draws": 0
+       },
+       "early": {
+        "share": 0.009099901088031652,
+        "low": 0.00684462261039931,
+        "high": 0.011524846520537235,
+        "empty_draws": 0
+       },
+       "jump": {
+        "share": 0.023529411764705882,
+        "low": 0.0,
+        "high": 0.06808510638297872,
+        "empty_draws": 0
+       },
+       "no_jump": {
+        "share": 0.009311969839773799,
+        "low": 0.007249003286460858,
+        "high": 0.011614946705713104,
+        "empty_draws": 0
+       },
+       "no_jump_late": {
+        "share": 0.009929078014184398,
+        "low": 0.0052343416715144465,
+        "high": 0.015170873034336946,
+        "empty_draws": 0
+       }
+      },
+      "responds": false,
+      "zero_fallback": false,
+      "own_thresholds": {
+       "thresholds": [
+        1.664638405023579,
+        1.8166968420500247,
+        1.758515476224146,
+        1.8530489507251184,
+        1.8088290123482138
+       ],
+       "control1": 0.010816049622019772,
+       "control4": 0.00935618341824919,
+       "event": {
+        "all": {
+         "share": 0.011965811965811965,
+         "low": 0.009542317852752783,
+         "high": 0.014476201417438706,
+         "empty_draws": 0
+        },
+        "late": {
+         "share": 0.009448818897637795,
+         "low": 0.005255021414857481,
+         "high": 0.0144353633791083,
+         "empty_draws": 0
+        },
+        "early": {
+         "share": 0.012843029637760704,
+         "low": 0.009909444770857815,
+         "high": 0.016077900264435167,
+         "empty_draws": 0
+        },
+        "jump": {
+         "share": 0.03783783783783783,
+         "low": 0.013235294117647059,
+         "high": 0.06794934640522876,
+         "empty_draws": 0
+        },
+        "no_jump": {
+         "share": 0.011162400335711288,
+         "low": 0.0086937462903024,
+         "high": 0.013687262342198893,
+         "empty_draws": 0
+        },
+        "no_jump_late": {
+         "share": 0.010033444816053512,
+         "low": 0.005599888089528378,
+         "high": 0.01525895171387942,
+         "empty_draws": 0
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "readings": {
+   "position_rules": {
+    "motion_gap_mean": true,
+    "motion_gap_max": true,
+    "implied_speed_range": true,
+    "path_over_net": false
+   },
+   "reported_motion_rules": {
+    "speed_max": false,
+    "speed_range": false,
+    "speed_sd": false,
+    "speed_step_mean": false,
+    "speed_step_max": false,
+    "turn_mean": false,
+    "turn_max": false,
+    "turn_median": false,
+    "distinct_speeds": false,
+    "speed_line_residual": false,
+    "speed_change_lag1": false
+   },
+   "smooth_trees_respond": false,
+   "E1": true,
+   "E2": false
+  },
+  "readings_against": {
+   "next_day": {
+    "position_rules": {
+     "motion_gap_mean": false,
+     "motion_gap_max": false,
+     "implied_speed_range": false,
+     "path_over_net": false
+    },
+    "reported_motion_rules": {
+     "speed_max": false,
+     "speed_range": false,
+     "speed_sd": false,
+     "speed_step_mean": false,
+     "speed_step_max": false,
+     "turn_mean": false,
+     "turn_max": false,
+     "turn_median": false,
+     "distinct_speeds": false,
+     "speed_line_residual": false,
+     "speed_change_lag1": false
+    },
+    "smooth_trees_respond": false,
+    "E1": false,
+    "E2": false
+   }
+  }
+ },
+ "wall_seconds": 1885.5
+}

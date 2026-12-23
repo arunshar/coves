@@ -1,0 +1,362 @@
+{
+ "args": {
+  "days": [
+   "event=data/raw/AIS_2024_12_31/AIS_2024_12_31.csv",
+   "next_day=data/raw/AIS_2025_01_01/ais-2025-01-01.csv",
+   "control4=data/raw/AIS_2023_01_01/AIS_2023_01_01.csv",
+   "control1=data/raw/AIS_2023_10_01/AIS_2023_10_01.csv"
+  ],
+  "study": "runs/mac/2026-12-22_event_study_v2a/study.json",
+  "out": "runs/mac/2026-12-23_event_stale",
+  "draws": 2000,
+  "workers": 1
+ },
+ "input_sha256": {
+  "data/raw/AIS_2024_12_31/AIS_2024_12_31.csv": "e7430ee7204d90b023d6685145df26fd38ed6abaf530758492f85ea88c7b316e",
+  "data/raw/AIS_2025_01_01/ais-2025-01-01.csv": "1bf26826751fe3e148df55c74566eafc6dd1b20a47b7810995909de88702a268",
+  "data/raw/AIS_2023_01_01/AIS_2023_01_01.csv": "fc5c39a0d9fe9ddd05fbcb9e70cb0b8fde591298ff7926cdf8c8273839047c7a",
+  "data/raw/AIS_2023_10_01/AIS_2023_10_01.csv": "0c5aeab7a86f94208922c4b55378509268ba21705dc604185a0f80da22d7d2d0"
+ },
+ "result": {
+  "rule": {
+   "max_off_fixes": 5,
+   "near_km": 0.2,
+   "min_lag_s": 1800,
+   "path_gap_s": 600,
+   "min_copy_knots": 1.0,
+   "other_vessels": 20,
+   "seed": 0
+  },
+  "days": {
+   "event": {
+    "jumps": 2543,
+    "one_way_jumps": 26,
+    "excursions": 1287,
+    "single_fix_excursions": 1199,
+    "off_fixes": 1449,
+    "jumps_in_excursions": 2517,
+    "stale_excursions": 870,
+    "jumps_in_stale_excursions": 1720,
+    "later_excursions": 131,
+    "jumps_in_later_excursions": 256,
+    "earlier_only_excursions": 797,
+    "jumps_in_earlier_only_excursions": 1579,
+    "later_only_excursions": 58,
+    "jumps_in_later_only_excursions": 115,
+    "exact_copy_excursions": 54,
+    "jumps_in_exact_copy_excursions": 105,
+    "vessels": 3510,
+    "vessels_with_jump": 404,
+    "vessels_with_jump_without_stale": 158,
+    "share_of_jumps_in_excursions": 0.9897758552890287,
+    "share_of_jumps_in_stale_excursions": 0.6763664962642548,
+    "share_of_jumps_in_exact_copy_excursions": 0.04128981517892253,
+    "share_on_the_path_of_another_vessel": 0.01522921522921523,
+    "jumps_of_at_most_55_s": 1411,
+    "jumps_of_at_most_55_s_in_stale_excursions": 1105,
+    "copied_fixes": 54,
+    "most_common_copy_lags": [
+     {
+      "seconds": 67620,
+      "fixes": 14,
+      "vessels": 13
+     },
+     {
+      "seconds": 29340,
+      "fixes": 6,
+      "vessels": 6
+     },
+     {
+      "seconds": 27600,
+      "fixes": 3,
+      "vessels": 3
+     },
+     {
+      "seconds": 67619,
+      "fixes": 3,
+      "vessels": 3
+     },
+     {
+      "seconds": 72180,
+      "fixes": 3,
+      "vessels": 3
+     }
+    ]
+   },
+   "next_day": {
+    "jumps": 2207,
+    "one_way_jumps": 35,
+    "excursions": 1108,
+    "single_fix_excursions": 1038,
+    "off_fixes": 1255,
+    "jumps_in_excursions": 2172,
+    "stale_excursions": 811,
+    "jumps_in_stale_excursions": 1602,
+    "later_excursions": 190,
+    "jumps_in_later_excursions": 366,
+    "earlier_only_excursions": 693,
+    "jumps_in_earlier_only_excursions": 1375,
+    "later_only_excursions": 72,
+    "jumps_in_later_only_excursions": 139,
+    "exact_copy_excursions": 33,
+    "jumps_in_exact_copy_excursions": 65,
+    "vessels": 3381,
+    "vessels_with_jump": 270,
+    "vessels_with_jump_without_stale": 99,
+    "share_of_jumps_in_excursions": 0.9841413683733575,
+    "share_of_jumps_in_stale_excursions": 0.7258722247394653,
+    "share_of_jumps_in_exact_copy_excursions": 0.02945174444947893,
+    "share_on_the_path_of_another_vessel": 0.03641696750902527,
+    "jumps_of_at_most_55_s": 1166,
+    "jumps_of_at_most_55_s_in_stale_excursions": 965,
+    "copied_fixes": 33,
+    "most_common_copy_lags": [
+     {
+      "seconds": 67620,
+      "fixes": 9,
+      "vessels": 9
+     },
+     {
+      "seconds": 67560,
+      "fixes": 4,
+      "vessels": 4
+     },
+     {
+      "seconds": 72180,
+      "fixes": 4,
+      "vessels": 4
+     },
+     {
+      "seconds": 73920,
+      "fixes": 4,
+      "vessels": 4
+     },
+     {
+      "seconds": 73980,
+      "fixes": 4,
+      "vessels": 4
+     }
+    ]
+   },
+   "control4": {
+    "jumps": 1078,
+    "one_way_jumps": 17,
+    "excursions": 533,
+    "single_fix_excursions": 410,
+    "off_fixes": 714,
+    "jumps_in_excursions": 1061,
+    "stale_excursions": 464,
+    "jumps_in_stale_excursions": 924,
+    "later_excursions": 487,
+    "jumps_in_later_excursions": 970,
+    "earlier_only_excursions": 15,
+    "jumps_in_earlier_only_excursions": 30,
+    "later_only_excursions": 38,
+    "jumps_in_later_only_excursions": 76,
+    "exact_copy_excursions": 1,
+    "jumps_in_exact_copy_excursions": 2,
+    "vessels": 3465,
+    "vessels_with_jump": 15,
+    "vessels_with_jump_without_stale": 13,
+    "share_of_jumps_in_excursions": 0.9842300556586271,
+    "share_of_jumps_in_stale_excursions": 0.8571428571428571,
+    "share_of_jumps_in_exact_copy_excursions": 0.0018552875695732839,
+    "share_on_the_path_of_another_vessel": 0.0,
+    "jumps_of_at_most_55_s": 12,
+    "jumps_of_at_most_55_s_in_stale_excursions": 10,
+    "copied_fixes": 1,
+    "most_common_copy_lags": [
+     {
+      "seconds": 47940,
+      "fixes": 1,
+      "vessels": 1
+     }
+    ]
+   },
+   "control1": {
+    "jumps": 886,
+    "one_way_jumps": 9,
+    "excursions": 440,
+    "single_fix_excursions": 367,
+    "off_fixes": 546,
+    "jumps_in_excursions": 877,
+    "stale_excursions": 327,
+    "jumps_in_stale_excursions": 651,
+    "later_excursions": 251,
+    "jumps_in_later_excursions": 499,
+    "earlier_only_excursions": 183,
+    "jumps_in_earlier_only_excursions": 366,
+    "later_only_excursions": 107,
+    "jumps_in_later_only_excursions": 214,
+    "exact_copy_excursions": 0,
+    "jumps_in_exact_copy_excursions": 0,
+    "vessels": 3484,
+    "vessels_with_jump": 10,
+    "vessels_with_jump_without_stale": 10,
+    "share_of_jumps_in_excursions": 0.989841986455982,
+    "share_of_jumps_in_stale_excursions": 0.7347629796839729,
+    "share_of_jumps_in_exact_copy_excursions": 0.0,
+    "share_on_the_path_of_another_vessel": 0.0,
+    "jumps_of_at_most_55_s": 4,
+    "jumps_of_at_most_55_s_in_stale_excursions": 2,
+    "copied_fixes": 0,
+    "most_common_copy_lags": []
+   }
+  },
+  "vessels_on_event_and_next_day": 3231,
+  "threshold": 5.2569059611551054,
+  "reading": {
+   "parts": {
+    "event": {
+     "half_of_the_jumps": true,
+     "other_vessels_at_most_10_percent": true,
+     "earlier_at_least_4_times_later": true
+    },
+    "next_day": {
+     "half_of_the_jumps": true,
+     "other_vessels_at_most_10_percent": true,
+     "earlier_at_least_4_times_later": true
+    }
+   },
+   "S1": true
+  },
+  "windows": {
+   "event": {
+    "kept": {
+     "windows": 4914,
+     "windows_with_jump": 148,
+     "all": {
+      "share": 0.08567358567358567,
+      "low": 0.07497945342799706,
+      "high": 0.09733841302433655,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.05728073856483424,
+      "low": 0.04878538352526144,
+      "high": 0.06675375443733493,
+      "empty_draws": 0
+     }
+    },
+    "removed": {
+     "windows": 4970,
+     "windows_with_jump": 65,
+     "all": {
+      "share": 0.07042253521126761,
+      "low": 0.06021727757195028,
+      "high": 0.0812433998678673,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.0581039755351682,
+      "low": 0.04868099687631361,
+      "high": 0.06764027068184131,
+      "empty_draws": 0
+     }
+    }
+   },
+   "next_day": {
+    "kept": {
+     "windows": 5356,
+     "windows_with_jump": 51,
+     "all": {
+      "share": 0.03790141896938014,
+      "low": 0.03023343708953787,
+      "high": 0.046116991116991114,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.028652214891611686,
+      "low": 0.021687362786968027,
+      "high": 0.03618373852374534,
+      "empty_draws": 0
+     }
+    },
+    "removed": {
+     "windows": 5418,
+     "windows_with_jump": 24,
+     "all": {
+      "share": 0.033776301218161685,
+      "low": 0.026697969839782558,
+      "high": 0.04138214061887104,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.029477196885428252,
+      "low": 0.022754637020543627,
+      "high": 0.03648544085626535,
+      "empty_draws": 0
+     }
+    }
+   },
+   "control4": {
+    "kept": {
+     "windows": 4318,
+     "windows_with_jump": 1,
+     "all": {
+      "share": 0.009263547938860583,
+      "low": 0.0062466029342663,
+      "high": 0.01275407190676186,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.009034051424600417,
+      "low": 0.006001833894759008,
+      "high": 0.01252800387135672,
+      "empty_draws": 0
+     }
+    },
+    "removed": {
+     "windows": 4318,
+     "windows_with_jump": 1,
+     "all": {
+      "share": 0.009263547938860583,
+      "low": 0.0062466029342663,
+      "high": 0.01275407190676186,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.009034051424600417,
+      "low": 0.006001833894759008,
+      "high": 0.01252800387135672,
+      "empty_draws": 0
+     }
+    }
+   },
+   "control1": {
+    "kept": {
+     "windows": 5159,
+     "windows_with_jump": 0,
+     "all": {
+      "share": 0.01007947276603993,
+      "low": 0.005224719210556399,
+      "high": 0.01711020374604274,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.01007947276603993,
+      "low": 0.005224719210556399,
+      "high": 0.01711020374604274,
+      "empty_draws": 0
+     }
+    },
+    "removed": {
+     "windows": 5159,
+     "windows_with_jump": 0,
+     "all": {
+      "share": 0.01007947276603993,
+      "low": 0.005224719210556399,
+      "high": 0.01711020374604274,
+      "empty_draws": 0
+     },
+     "no_jump": {
+      "share": 0.01007947276603993,
+      "low": 0.005224719210556399,
+      "high": 0.01711020374604274,
+      "empty_draws": 0
+     }
+    }
+   }
+  }
+ }
+}

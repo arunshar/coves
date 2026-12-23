@@ -1,0 +1,11 @@
+{
+ "day": "2023_10_01",
+ "script": "why_rejected.py",
+ "result": {
+  "rejected": 59947,
+  "slow": 59858,
+  "repeat": 49720,
+  "either": 59939,
+  "kept": 18413
+ }
+}
