@@ -8,8 +8,8 @@ authors:
     affiliation: "University of Minnesota, Twin Cities"
 repository-code: "https://github.com/arunshar/coves"
 license: MIT
-version: "1.0.1"
-date-released: "2026-12-23"
+version: "1.0.2"
+date-released: "2026-12-24"
 preferred-citation:
   type: unpublished
   title: "Benchmarking AIS Spoof Detection on Injected Spoofs: Pitfalls, Checks, and a Self-Consistent Benchmark"

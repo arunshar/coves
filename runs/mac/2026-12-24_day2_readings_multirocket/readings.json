@@ -1,0 +1,2521 @@
+{
+ "args": {
+  "runs": [
+   "runs/mac/2026-12-24_day2_multirocket_motion"
+  ],
+  "nulls": [
+   "runs/mac/2026-12-23_detector_null_multirocket_seed20",
+   "runs/mac/2026-12-23_detector_null_multirocket_seed21",
+   "runs/mac/2026-12-23_detector_null_multirocket_seed22",
+   "runs/mac/2026-12-23_detector_null_multirocket_seed23",
+   "runs/mac/2026-12-23_detector_null_multirocket_seed24"
+  ],
+  "ours": [
+   "runs/mac/2026-12-24_day2_scores_cnn_seed20",
+   "runs/mac/2026-12-24_day2_scores_cnn_seed21",
+   "runs/mac/2026-12-24_day2_scores_cnn_seed22",
+   "runs/mac/2026-12-24_day2_scores_cnn_seed23",
+   "runs/mac/2026-12-24_day2_scores_cnn_seed24",
+   "runs/mac/2026-12-24_day2_scores_gru_seed20",
+   "runs/mac/2026-12-24_day2_scores_gru_seed21",
+   "runs/mac/2026-12-24_day2_scores_gru_seed22",
+   "runs/mac/2026-12-24_day2_scores_gru_seed23",
+   "runs/mac/2026-12-24_day2_scores_gru_seed24",
+   "runs/mac/2026-12-24_day2_scores_transformer_seed20",
+   "runs/mac/2026-12-24_day2_scores_transformer_seed21",
+   "runs/mac/2026-12-24_day2_scores_transformer_seed22",
+   "runs/mac/2026-12-24_day2_scores_transformer_seed23",
+   "runs/mac/2026-12-24_day2_scores_transformer_seed24"
+  ],
+  "draws": 5000,
+  "out": "runs/mac/2026-12-24_day2_readings_multirocket"
+ },
+ "nulls": {
+  "multirocket motion": {
+   "20": {
+    "paired": 0.5220768451690674,
+    "published": 0.5081193447113037
+   },
+   "21": {
+    "paired": 0.5192453861236572,
+    "published": 0.5107059478759766
+   },
+   "22": {
+    "paired": 0.5157613754272461,
+    "published": 0.5083615779876709
+   },
+   "23": {
+    "paired": 0.5174407958984375,
+    "published": 0.5081031322479248
+   },
+   "24": {
+    "paired": 0.5161066055297852,
+    "published": 0.5109045505523682
+   }
+  }
+ },
+ "result": {
+  "multirocket motion": {
+   "role": "main",
+   "groups": {
+    "smooth": {
+     "mean": {
+      "joint:paired": 0.6607193292084558,
+      "joint:published": 0.5888202531033399,
+      "smooth:paired": 0.6711100574493678,
+      "smooth:published": 0.6124758529451733,
+      "abrupt:paired": 0.578225139278943,
+      "abrupt:published": 0.550722688288354,
+      "rule:motion_gap_mean": 0.503199211713587,
+      "rule:motion_gap_max": 0.5014030175093345,
+      "rule:speed_max": 0.5312510247095337,
+      "rule:speed_range": 0.6395444125094872,
+      "rule:speed_sd": 0.6498738913008792,
+      "rule:speed_step_mean": 0.6211168987529901,
+      "rule:speed_step_max": 0.5841789533964907,
+      "rule:turn_mean": 0.536936363470432,
+      "rule:turn_max": 0.5227402375406758,
+      "rule:turn_median": 0.5524882064089729,
+      "rule:implied_speed_range": 0.6216628558616001,
+      "rule:path_over_net": 0.5594558590585041,
+      "rule:distinct_speeds": 0.6829427717149785,
+      "rule:speed_line_residual": 0.6764405052045002,
+      "rule:speed_change_lag1": 0.670047681055294,
+      "cnn_B2": 0.6288647341117616,
+      "LR_B2": 0.4381318889895306,
+      "TREE_B2": 0.5350148948798384,
+      "cnn_C": 0.7232715513547944,
+      "LR_C": 0.7242783330053097,
+      "TREE_C": 0.7679036796068635,
+      "cnn_D": 0.7190670345392525,
+      "LR_D": 0.6667260075053993,
+      "TREE_D": 0.7545776481390076,
+      "cnn_white": 0.5592465082204792,
+      "LR_white": 0.5386177508541716,
+      "TREE_white": 0.5597109381946487,
+      "cnn_E": 0.7553086071639409,
+      "LR_E": 0.6307008317798035,
+      "TREE_E": 0.7195234938090145,
+      "gru_B2": 0.6456043135135116,
+      "gru_C": 0.7083232856810205,
+      "gru_D": 0.7089680622081017,
+      "gru_white": 0.5273445448909169,
+      "gru_E": 0.7641125224891085,
+      "transformer_B2": 0.7266973609711939,
+      "transformer_C": 0.7058221542473684,
+      "transformer_D": 0.7188130986225094,
+      "transformer_white": 0.6117846038645898,
+      "transformer_E": 0.7685024038974644
+     },
+     "n_vessels": 681,
+     "contrasts": {
+      "joint:paired - 0.5": {
+       "score": "joint:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.1607193292084558,
+        "low": 0.14665038247943973,
+        "high": 0.17478827593747187,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.15220617206821105,
+        "high": 0.16956098814496973
+       },
+       "vessels": {
+        "low": 0.14427520847919842,
+        "high": 0.17733589307748507
+       },
+       "verdict": "leads"
+      },
+      "joint:paired - best rule": {
+       "score": "joint:paired",
+       "other": "rule:distinct_speeds",
+       "seeds": {
+        "mean": -0.022223442506522684,
+        "low": -0.038519686197498515,
+        "high": -0.005927198815546857,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.0319321708891442,
+        "high": -0.012595653728222108
+       },
+       "vessels": {
+        "low": -0.04119254805325815,
+        "high": -0.003295635576103094
+       },
+       "verdict": "trails"
+      },
+      "joint:paired - best of ours": {
+       "score": "joint:paired",
+       "other": "transformer_E",
+       "seeds": {
+        "mean": -0.10778307468900863,
+        "low": -0.133280772924251,
+        "high": -0.08228537645376628,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.11651265516804535,
+        "high": -0.0982279805709351
+       },
+       "vessels": {
+        "low": -0.13473373684479734,
+        "high": -0.08055381764992062
+       },
+       "verdict": "trails"
+      },
+      "joint:paired - our joint trees": {
+       "score": "joint:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.058804164600558664,
+        "low": -0.07342258613272584,
+        "high": -0.04418574306839149,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.06578064506260983,
+        "high": -0.05196804720087286
+       },
+       "vessels": {
+        "low": -0.07500198938444587,
+        "high": -0.04266629766609624
+       },
+       "verdict": "trails"
+      },
+      "joint:published - 0.5": {
+       "score": "joint:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.08882025310333988,
+        "low": 0.07375976427274317,
+        "high": 0.1038807419339366,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.08295439523297277,
+        "high": 0.09469375684022734
+       },
+       "vessels": {
+        "low": 0.07265774672679431,
+        "high": 0.10498553596395693
+       },
+       "verdict": "leads"
+      },
+      "joint:published - best rule": {
+       "score": "joint:published",
+       "other": "rule:distinct_speeds",
+       "seeds": {
+        "mean": -0.0941225186116386,
+        "low": -0.11001765148642928,
+        "high": -0.07822738573684793,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.10491497506314627,
+        "high": -0.08341871209038357
+       },
+       "vessels": {
+        "low": -0.1133353363478516,
+        "high": -0.07495935803850472
+       },
+       "verdict": "trails"
+      },
+      "joint:published - best of ours": {
+       "score": "joint:published",
+       "other": "transformer_E",
+       "seeds": {
+        "mean": -0.17968215079412456,
+        "low": -0.19801526698841457,
+        "high": -0.16134903459983455,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.19164635840722974,
+        "high": -0.16696044790614145
+       },
+       "vessels": {
+        "low": -0.20157382531214219,
+        "high": -0.1573674723567494
+       },
+       "verdict": "trails"
+      },
+      "joint:published - our joint trees": {
+       "score": "joint:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.13070324070567457,
+        "low": -0.14758782799877937,
+        "high": -0.11381865341256978,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.1405565807067046,
+        "high": -0.12167513058062214
+       },
+       "vessels": {
+        "low": -0.15025260379592317,
+        "high": -0.1115565422830078
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - 0.5": {
+       "score": "smooth:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.17111005744936778,
+        "low": 0.14572576878763668,
+        "high": 0.19649434611109887,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.16470369201611207,
+        "high": 0.17729509498876447
+       },
+       "vessels": {
+        "low": 0.1449298429940486,
+        "high": 0.19723699374557052
+       },
+       "verdict": "leads"
+      },
+      "smooth:paired - best rule": {
+       "score": "smooth:paired",
+       "other": "rule:distinct_speeds",
+       "seeds": {
+        "mean": -0.0118327142656107,
+        "low": -0.03782854760033587,
+        "high": 0.014163119069114468,
+        "positive": 3,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.021448661358239366,
+        "high": -0.0022989469697214577
+       },
+       "vessels": {
+        "low": -0.039550033566997725,
+        "high": 0.015856201740960876
+       },
+       "verdict": "no clear difference"
+      },
+      "smooth:paired - best of ours": {
+       "score": "smooth:paired",
+       "other": "transformer_E",
+       "seeds": {
+        "mean": -0.09739234644809665,
+        "low": -0.12723212274944948,
+        "high": -0.0675525701467438,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.10925125393025847,
+        "high": -0.08463223390540592
+       },
+       "vessels": {
+        "low": -0.1295022504713922,
+        "high": -0.06493879931042752
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - our joint trees": {
+       "score": "smooth:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.04841343635964668,
+        "low": -0.0777319527355818,
+        "high": -0.01909491998371156,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.05770268225530921,
+        "high": -0.039481441630863354
+       },
+       "vessels": {
+        "low": -0.07916836266090871,
+        "high": -0.017764522311658145
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - 0.5": {
+       "score": "smooth:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.11247585294517333,
+        "low": 0.09645913827442634,
+        "high": 0.12849256761592032,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.10763171107268643,
+        "high": 0.11719466815170525
+       },
+       "vessels": {
+        "low": 0.09574262673726881,
+        "high": 0.12917322896050934
+       },
+       "verdict": "leads"
+      },
+      "smooth:published - best rule": {
+       "score": "smooth:published",
+       "other": "rule:distinct_speeds",
+       "seeds": {
+        "mean": -0.07046691876980515,
+        "low": -0.08772131630884351,
+        "high": -0.05321252123076679,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.08059889715540143,
+        "high": -0.06084064932520123
+       },
+       "vessels": {
+        "low": -0.09047619712864066,
+        "high": -0.05070890019872146
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - best of ours": {
+       "score": "smooth:published",
+       "other": "transformer_E",
+       "seeds": {
+        "mean": -0.1560265509522911,
+        "low": -0.18048731500463894,
+        "high": -0.13156578689994325,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.16891770589086597,
+        "high": -0.14248725641432797
+       },
+       "vessels": {
+        "low": -0.18367634034886654,
+        "high": -0.12806869919987007
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - our joint trees": {
+       "score": "smooth:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.10704764086384114,
+        "low": -0.12588647834440664,
+        "high": -0.08820880338327565,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.11758212191236193,
+        "high": -0.09721209259808705
+       },
+       "vessels": {
+        "low": -0.12863182694024447,
+        "high": -0.08579582194622523
+       },
+       "verdict": "trails"
+      },
+      "abrupt:paired - 0.5": {
+       "score": "abrupt:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.07822513927894299,
+        "low": 0.06314560882856919,
+        "high": 0.0933046697293168,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.0711695169590059,
+        "high": 0.08538755825415195
+       },
+       "vessels": {
+        "low": 0.06157659444987925,
+        "high": 0.09491922458422954
+       },
+       "verdict": "leads"
+      },
+      "abrupt:paired - best rule": {
+       "score": "abrupt:paired",
+       "other": "rule:distinct_speeds",
+       "seeds": {
+        "mean": -0.10471763243603549,
+        "low": -0.11866265890667757,
+        "high": -0.09077260596539341,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.11550727886697197,
+        "high": -0.09396733877353804
+       },
+       "vessels": {
+        "low": -0.12234942852638116,
+        "high": -0.08710989047129619
+       },
+       "verdict": "trails"
+      },
+      "abrupt:paired - best of ours": {
+       "score": "abrupt:paired",
+       "other": "transformer_E",
+       "seeds": {
+        "mean": -0.19027726461852143,
+        "low": -0.19944608539732353,
+        "high": -0.18110844383971933,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.20171987334132238,
+        "high": -0.17820471917724762
+       },
+       "vessels": {
+        "low": -0.20494016231498352,
+        "high": -0.17511765948166466
+       },
+       "verdict": "trails"
+      },
+      "abrupt:paired - our joint trees": {
+       "score": "abrupt:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.14129835453007147,
+        "low": -0.15881780461130104,
+        "high": -0.1237789044488419,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.14992420662435033,
+        "high": -0.13307580516279616
+       },
+       "vessels": {
+        "low": -0.1608261924928637,
+        "high": -0.12194528115021848
+       },
+       "verdict": "trails"
+      },
+      "abrupt:published - 0.5": {
+       "score": "abrupt:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.050722688288354,
+        "low": 0.03446273906716005,
+        "high": 0.06698263750954796,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.04401915423147242,
+        "high": 0.0574804720203765
+       },
+       "vessels": {
+        "low": 0.033135098415731395,
+        "high": 0.06833102692789049
+       },
+       "verdict": "leads"
+      },
+      "abrupt:published - best rule": {
+       "score": "abrupt:published",
+       "other": "rule:distinct_speeds",
+       "seeds": {
+        "mean": -0.13222008342662447,
+        "low": -0.14690260998027577,
+        "high": -0.11753755687297318,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.14382675408012396,
+        "high": -0.12059123736922533
+       },
+       "vessels": {
+        "low": -0.15093615645644248,
+        "high": -0.1134902503620891
+       },
+       "verdict": "trails"
+      },
+      "abrupt:published - best of ours": {
+       "score": "abrupt:published",
+       "other": "transformer_E",
+       "seeds": {
+        "mean": -0.21777971560911044,
+        "low": -0.2286004407933992,
+        "high": -0.2069589904248217,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.23146067076576318,
+        "high": -0.20400545477155016
+       },
+       "vessels": {
+        "low": -0.23522266912943618,
+        "high": -0.20026348441815364
+       },
+       "verdict": "trails"
+      },
+      "abrupt:published - our joint trees": {
+       "score": "abrupt:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.16880080552066046,
+        "low": -0.18660265189177283,
+        "high": -0.15099895914954808,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.17921530603672367,
+        "high": -0.15902579126722505
+       },
+       "vessels": {
+        "low": -0.18942524624567814,
+        "high": -0.14849177703883612
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - abrupt:paired": {
+       "score": "smooth:paired",
+       "other": "abrupt:paired",
+       "seeds": {
+        "mean": 0.0928849181704248,
+        "low": 0.06702850610046635,
+        "high": 0.11874133024038325,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.08658350379081811,
+        "high": 0.09899580356003679
+       },
+       "vessels": {
+        "low": 0.066271728427085,
+        "high": 0.1194536397312464
+       },
+       "verdict": "leads"
+      },
+      "smooth:published - abrupt:published": {
+       "score": "smooth:published",
+       "other": "abrupt:published",
+       "seeds": {
+        "mean": 0.06175316465681933,
+        "low": 0.03920128153052038,
+        "high": 0.08430504778311827,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.05572371283118451,
+        "high": 0.06781823660196828
+       },
+       "vessels": {
+        "low": 0.03840917781095476,
+        "high": 0.08510637707485895
+       },
+       "verdict": "leads"
+      }
+     }
+    },
+    "abrupt": {
+     "mean": {
+      "joint:paired": 0.7705967193759091,
+      "joint:published": 0.7282986934350415,
+      "smooth:paired": 0.5433060594725209,
+      "smooth:published": 0.5230389326048083,
+      "abrupt:paired": 0.8207975426590751,
+      "abrupt:published": 0.750244131940453,
+      "rule:motion_gap_mean": 0.5017784982054864,
+      "rule:motion_gap_max": 0.5006890243105573,
+      "rule:speed_max": 0.5267709911625669,
+      "rule:speed_range": 0.6028056959119681,
+      "rule:speed_sd": 0.6070561877679437,
+      "rule:speed_step_mean": 0.5701262203817176,
+      "rule:speed_step_max": 0.6939345259463116,
+      "rule:turn_mean": 0.5212938760988355,
+      "rule:turn_max": 0.5602093297677594,
+      "rule:turn_median": 0.5064242081100038,
+      "rule:implied_speed_range": 0.5730800585117353,
+      "rule:path_over_net": 0.5349822250742812,
+      "rule:distinct_speeds": 0.5502131285220275,
+      "rule:speed_line_residual": 0.5959095111635915,
+      "rule:speed_change_lag1": 0.46006525158058825,
+      "cnn_B2": 0.8382091860358004,
+      "LR_B2": 0.7770412102080605,
+      "TREE_B2": 0.8614599943092547,
+      "cnn_C": 0.5863553637092316,
+      "LR_C": 0.5219262799360672,
+      "TREE_C": 0.5679565216887109,
+      "cnn_D": 0.6038522009876062,
+      "LR_D": 0.5105748530279361,
+      "TREE_D": 0.5987825514998605,
+      "cnn_white": 0.5968927972745541,
+      "LR_white": 0.5473035711151308,
+      "TREE_white": 0.5700745370464012,
+      "cnn_E": 0.7057615052448052,
+      "LR_E": 0.7009891194378984,
+      "TREE_E": 0.8179479832191394,
+      "gru_B2": 0.786378204671916,
+      "gru_C": 0.5911448439201171,
+      "gru_D": 0.599189789327674,
+      "gru_white": 0.6056280520081765,
+      "gru_E": 0.6987057570444201,
+      "transformer_B2": 0.7318128364445938,
+      "transformer_C": 0.5870154596206459,
+      "transformer_D": 0.606608643566887,
+      "transformer_white": 0.5524927540067991,
+      "transformer_E": 0.7058154038134913
+     },
+     "n_vessels": 681,
+     "contrasts": {
+      "joint:paired - 0.5": {
+       "score": "joint:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.2705967193759092,
+        "low": 0.25728862946033276,
+        "high": 0.2839048092914856,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.2579053755944922,
+        "high": 0.2834138939868984
+       },
+       "vessels": {
+        "low": 0.2522071716876386,
+        "high": 0.28907333222052045
+       },
+       "verdict": "leads"
+      },
+      "joint:paired - best rule": {
+       "score": "joint:paired",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": 0.07666219342959764,
+        "low": 0.06509113840868817,
+        "high": 0.0882332484505071,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.06506658945488043,
+        "high": 0.08788702797974145
+       },
+       "vessels": {
+        "low": 0.06028088255911503,
+        "high": 0.09278318052639219
+       },
+       "verdict": "leads"
+      },
+      "joint:paired - best of ours": {
+       "score": "joint:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.047351263843230275,
+        "low": -0.06336808082292415,
+        "high": -0.0313344468635364,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.05532805775167103,
+        "high": -0.039635280642748884
+       },
+       "vessels": {
+        "low": -0.06524449349074633,
+        "high": -0.02957277057436406
+       },
+       "verdict": "trails"
+      },
+      "joint:paired - our joint trees": {
+       "score": "joint:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.047351263843230275,
+        "low": -0.06336808082292415,
+        "high": -0.0313344468635364,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.05532805775167103,
+        "high": -0.039635280642748884
+       },
+       "vessels": {
+        "low": -0.06524449349074633,
+        "high": -0.02957277057436406
+       },
+       "verdict": "trails"
+      },
+      "joint:published - 0.5": {
+       "score": "joint:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.2282986934350415,
+        "low": 0.224764663052183,
+        "high": 0.2318327238179,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.2166970714339844,
+        "high": 0.23998829581852196
+       },
+       "vessels": {
+        "low": 0.21617075033646213,
+        "high": 0.240510825707124
+       },
+       "verdict": "leads"
+      },
+      "joint:published - best rule": {
+       "score": "joint:published",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": 0.03436416748872997,
+        "low": 0.030642109487141345,
+        "high": 0.038086225490318586,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.02351462804840946,
+        "high": 0.04493074200589134
+       },
+       "vessels": {
+        "low": 0.022893935501788285,
+        "high": 0.0455671230270651
+       },
+       "verdict": "leads"
+      },
+      "joint:published - best of ours": {
+       "score": "joint:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.08964928978409795,
+        "low": -0.09682697687143024,
+        "high": -0.08247160269676565,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.09645022207030259,
+        "high": -0.08284515701684277
+       },
+       "vessels": {
+        "low": -0.09953725579765187,
+        "high": -0.07975912221028544
+       },
+       "verdict": "trails"
+      },
+      "joint:published - our joint trees": {
+       "score": "joint:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.08964928978409795,
+        "low": -0.09682697687143024,
+        "high": -0.08247160269676565,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.09645022207030259,
+        "high": -0.08284515701684277
+       },
+       "vessels": {
+        "low": -0.09953725579765187,
+        "high": -0.07975912221028544
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - 0.5": {
+       "score": "smooth:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.04330605947252093,
+        "low": 0.03081472114727063,
+        "high": 0.05579739779777124,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.039849113448816254,
+        "high": 0.047070212235979667
+       },
+       "vessels": {
+        "low": 0.030345194957887865,
+        "high": 0.05635222286190561
+       },
+       "verdict": "leads"
+      },
+      "smooth:paired - best rule": {
+       "score": "smooth:paired",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": -0.1506284664737906,
+        "low": -0.16281061339592773,
+        "high": -0.13844631955165349,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.16453970690083256,
+        "high": -0.13623907739855481
+       },
+       "vessels": {
+        "low": -0.1691197431698844,
+        "high": -0.13177484025518083
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - best of ours": {
+       "score": "smooth:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.27464192374661855,
+        "low": -0.2903983721884865,
+        "high": -0.2588854753047506,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.2870770984877671,
+        "high": -0.26179678982102544
+       },
+       "vessels": {
+        "low": -0.2947142738418152,
+        "high": -0.25431304937867416
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - our joint trees": {
+       "score": "smooth:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.27464192374661855,
+        "low": -0.2903983721884865,
+        "high": -0.2588854753047506,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.2870770984877671,
+        "high": -0.26179678982102544
+       },
+       "vessels": {
+        "low": -0.2947142738418152,
+        "high": -0.25431304937867416
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - 0.5": {
+       "score": "smooth:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.02303893260480827,
+        "low": 0.008439100573035948,
+        "high": 0.03763876463658059,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.019599812598980446,
+        "high": 0.026582021730878203
+       },
+       "vessels": {
+        "low": 0.008039511223619919,
+        "high": 0.038062533235523936
+       },
+       "verdict": "leads"
+      },
+      "smooth:published - best rule": {
+       "score": "smooth:published",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": -0.17089559334150325,
+        "low": -0.18391156075777582,
+        "high": -0.1578796259252307,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.18491851732079592,
+        "high": -0.15661926725002243
+       },
+       "vessels": {
+        "low": -0.19002823050187637,
+        "high": -0.15157646048177673
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - best of ours": {
+       "score": "smooth:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.29490905061433115,
+        "low": -0.31255306503720737,
+        "high": -0.2772650361914549,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.30798447104110843,
+        "high": -0.281604777902751
+       },
+       "vessels": {
+        "low": -0.31686987628850943,
+        "high": -0.2728112019104695
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - our joint trees": {
+       "score": "smooth:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.29490905061433115,
+        "low": -0.31255306503720737,
+        "high": -0.2772650361914549,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.30798447104110843,
+        "high": -0.281604777902751
+       },
+       "vessels": {
+        "low": -0.31686987628850943,
+        "high": -0.2728112019104695
+       },
+       "verdict": "trails"
+      },
+      "abrupt:paired - 0.5": {
+       "score": "abrupt:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.3207975426590751,
+        "low": 0.31717656281273937,
+        "high": 0.32441852250541087,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.30776346910083613,
+        "high": 0.3335702872171738
+       },
+       "vessels": {
+        "low": 0.3072698463079163,
+        "high": 0.33407363013219793
+       },
+       "verdict": "leads"
+      },
+      "abrupt:paired - best rule": {
+       "score": "abrupt:paired",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": 0.12686301671276365,
+        "low": 0.12270178898402333,
+        "high": 0.13102424444150396,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.11534295015627952,
+        "high": 0.1375514530214983
+       },
+       "vessels": {
+        "low": 0.11461443517544834,
+        "high": 0.1383329115220596
+       },
+       "verdict": "leads"
+      },
+      "abrupt:paired - best of ours": {
+       "score": "abrupt:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": 0.0028495594399357447,
+        "low": -0.00432401034210654,
+        "high": 0.010023129221978028,
+        "positive": 3,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.003916494620857233,
+        "high": 0.009595471200891647
+       },
+       "vessels": {
+        "low": -0.007011454248899867,
+        "high": 0.012696763556050802
+       },
+       "verdict": "no clear difference"
+      },
+      "abrupt:paired - our joint trees": {
+       "score": "abrupt:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": 0.0028495594399357447,
+        "low": -0.00432401034210654,
+        "high": 0.010023129221978028,
+        "positive": 3,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.003916494620857233,
+        "high": 0.009595471200891647
+       },
+       "vessels": {
+        "low": -0.007011454248899867,
+        "high": 0.012696763556050802
+       },
+       "verdict": "no clear difference"
+      },
+      "abrupt:published - 0.5": {
+       "score": "abrupt:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.250244131940453,
+        "low": 0.24656216707314152,
+        "high": 0.2539260968077644,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.23847588113111495,
+        "high": 0.2620541824814745
+       },
+       "vessels": {
+        "low": 0.23791333341012247,
+        "high": 0.26261482953863224
+       },
+       "verdict": "leads"
+      },
+      "abrupt:published - best rule": {
+       "score": "abrupt:published",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": 0.056309605994141476,
+        "low": 0.05155956291034461,
+        "high": 0.061059649077938344,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.045212760253985414,
+        "high": 0.06689741614881256
+       },
+       "vessels": {
+        "low": 0.044238860587218744,
+        "high": 0.06791411516813425
+       },
+       "verdict": "leads"
+      },
+      "abrupt:published - best of ours": {
+       "score": "abrupt:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.06770385127868643,
+        "low": -0.07487899389204437,
+        "high": -0.06052870866532849,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.07442581704998683,
+        "high": -0.060961920671577144
+       },
+       "vessels": {
+        "low": -0.07753581422372234,
+        "high": -0.057858227893999095
+       },
+       "verdict": "trails"
+      },
+      "abrupt:published - our joint trees": {
+       "score": "abrupt:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.06770385127868643,
+        "low": -0.07487899389204437,
+        "high": -0.06052870866532849,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.07442581704998683,
+        "high": -0.060961920671577144
+       },
+       "vessels": {
+        "low": -0.07753581422372234,
+        "high": -0.057858227893999095
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - abrupt:paired": {
+       "score": "smooth:paired",
+       "other": "abrupt:paired",
+       "seeds": {
+        "mean": -0.27749148318655426,
+        "low": -0.2899410953118001,
+        "high": -0.2650418710613084,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.29072006697950875,
+        "high": -0.263423935886393
+       },
+       "vessels": {
+        "low": -0.29565706248467427,
+        "high": -0.2587061503678006
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - abrupt:published": {
+       "score": "smooth:published",
+       "other": "abrupt:published",
+       "seeds": {
+        "mean": -0.2272051993356447,
+        "low": -0.23991002964005068,
+        "high": -0.21450036903123873,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.24037756890301304,
+        "high": -0.21379008975377772
+       },
+       "vessels": {
+        "low": -0.2455061291776796,
+        "high": -0.20872878523124525
+       },
+       "verdict": "trails"
+      }
+     }
+    },
+    "newsteps": {
+     "mean": {
+      "joint:paired": 0.8142987292647434,
+      "joint:published": 0.7545142236570402,
+      "smooth:paired": 0.5635936487696572,
+      "smooth:published": 0.5136301053300464,
+      "abrupt:paired": 0.8583534996403696,
+      "abrupt:published": 0.7898863612604086,
+      "rule:motion_gap_mean": 0.5023114294164406,
+      "rule:motion_gap_max": 0.5010426135435135,
+      "rule:speed_max": 0.5313204344569165,
+      "rule:speed_range": 0.6279252690584209,
+      "rule:speed_sd": 0.6623996620182505,
+      "rule:speed_step_mean": 0.5849877149896782,
+      "rule:speed_step_max": 0.7309849707577584,
+      "rule:turn_mean": 0.5262106775890232,
+      "rule:turn_max": 0.5693943609302912,
+      "rule:turn_median": 0.5078077684533973,
+      "rule:implied_speed_range": 0.6114435951157635,
+      "rule:path_over_net": 0.5559859543244684,
+      "rule:distinct_speeds": 0.5894307108375523,
+      "rule:speed_line_residual": 0.6634604691488488,
+      "rule:speed_change_lag1": 0.5501111752776151,
+      "cnn_B2": 0.8574484222510665,
+      "LR_B2": 0.7949909597767113,
+      "TREE_B2": 0.8898838850269813,
+      "cnn_C": 0.6313209878172674,
+      "LR_C": 0.5866625713590171,
+      "TREE_C": 0.6289112975228698,
+      "cnn_D": 0.6591929029224819,
+      "LR_D": 0.5471148451401857,
+      "TREE_D": 0.6484673291654254,
+      "cnn_white": 0.5881563657528618,
+      "LR_white": 0.5118098213288464,
+      "TREE_white": 0.5612367490508621,
+      "cnn_E": 0.7583564966029203,
+      "LR_E": 0.7512990101722297,
+      "TREE_E": 0.8548416860193413,
+      "gru_B2": 0.8093265656312628,
+      "gru_C": 0.6463437832593362,
+      "gru_D": 0.677608968640614,
+      "gru_white": 0.631662544689647,
+      "gru_E": 0.7759522120903799,
+      "transformer_B2": 0.7681805610389001,
+      "transformer_C": 0.6463619547505385,
+      "transformer_D": 0.6767365305366771,
+      "transformer_white": 0.5381938136842673,
+      "transformer_E": 0.7696787449482563
+     },
+     "n_vessels": 681,
+     "contrasts": {
+      "joint:paired - 0.5": {
+       "score": "joint:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.3142987292647435,
+        "low": 0.31286985071826456,
+        "high": 0.31572760781122244,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.3014455880797599,
+        "high": 0.326905665234478
+       },
+       "vessels": {
+        "low": 0.3013664080414785,
+        "high": 0.32698638186266615
+       },
+       "verdict": "leads"
+      },
+      "joint:paired - best rule": {
+       "score": "joint:paired",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": 0.08331375850698508,
+        "low": 0.07873062701061533,
+        "high": 0.08789689000335484,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.06939087109210511,
+        "high": 0.0971669628593811
+       },
+       "vessels": {
+        "low": 0.06865593164621067,
+        "high": 0.09790541246197801
+       },
+       "verdict": "leads"
+      },
+      "joint:paired - best of ours": {
+       "score": "joint:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.04054295675459787,
+        "low": -0.045762839627457835,
+        "high": -0.0353230738817379,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.04864744400452795,
+        "high": -0.03268964648233222
+       },
+       "vessels": {
+        "low": -0.05018297183708898,
+        "high": -0.031113128578069412
+       },
+       "verdict": "trails"
+      },
+      "joint:paired - our joint trees": {
+       "score": "joint:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.04054295675459787,
+        "low": -0.045762839627457835,
+        "high": -0.0353230738817379,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.04864744400452795,
+        "high": -0.03268964648233222
+       },
+       "vessels": {
+        "low": -0.05018297183708898,
+        "high": -0.031113128578069412
+       },
+       "verdict": "trails"
+      },
+      "joint:published - 0.5": {
+       "score": "joint:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.2545142236570404,
+        "low": 0.2493717024047109,
+        "high": 0.2596567449093699,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.24287512792615834,
+        "high": 0.26568725022595246
+       },
+       "vessels": {
+        "low": 0.24178967752512287,
+        "high": 0.26681390038207164
+       },
+       "verdict": "leads"
+      },
+      "joint:published - best rule": {
+       "score": "joint:published",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": 0.023529252899281962,
+        "low": 0.016060341211961694,
+        "high": 0.03099816458660223,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.009936256292684093,
+        "high": 0.03677362205587704
+       },
+       "vessels": {
+        "low": 0.00801944314738718,
+        "high": 0.03873444793746402
+       },
+       "verdict": "leads"
+      },
+      "joint:published - best of ours": {
+       "score": "joint:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.10032746236230099,
+        "low": -0.10704832897291686,
+        "high": -0.09360659575168512,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.10765308996383183,
+        "high": -0.09313896834674451
+       },
+       "vessels": {
+        "low": -0.11026903506253316,
+        "high": -0.0904865023375177
+       },
+       "verdict": "trails"
+      },
+      "joint:published - our joint trees": {
+       "score": "joint:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.10032746236230099,
+        "low": -0.10704832897291686,
+        "high": -0.09360659575168512,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.10765308996383183,
+        "high": -0.09313896834674451
+       },
+       "vessels": {
+        "low": -0.11026903506253316,
+        "high": -0.0904865023375177
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - 0.5": {
+       "score": "smooth:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.06359364876965723,
+        "low": 0.032972010359675646,
+        "high": 0.09421528717963881,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.05756020945150496,
+        "high": 0.07017853748181159
+       },
+       "vessels": {
+        "low": 0.032383279836921346,
+        "high": 0.09491529461183987
+       },
+       "verdict": "leads"
+      },
+      "smooth:paired - best rule": {
+       "score": "smooth:paired",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": -0.1673913219881012,
+        "low": -0.19646623502954652,
+        "high": -0.13831640894665587,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.1871628121773829,
+        "high": -0.14764845062079968
+       },
+       "vessels": {
+        "low": -0.20255184520196237,
+        "high": -0.1322468837624954
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - best of ours": {
+       "score": "smooth:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.2912480372496841,
+        "low": -0.3217161455314069,
+        "high": -0.2607799289679613,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.30540982881051915,
+        "high": -0.27686998460312523
+       },
+       "vessels": {
+        "low": -0.3248465783263339,
+        "high": -0.2575577712938623
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - our joint trees": {
+       "score": "smooth:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.2912480372496841,
+        "low": -0.3217161455314069,
+        "high": -0.2607799289679613,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.30540982881051915,
+        "high": -0.27686998460312523
+       },
+       "vessels": {
+        "low": -0.3248465783263339,
+        "high": -0.2575577712938623
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - 0.5": {
+       "score": "smooth:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.013630105330046393,
+        "low": -0.0066248841548136525,
+        "high": 0.03388509481490644,
+        "positive": 4,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.007424424673385027,
+        "high": 0.019785724622664848
+       },
+       "vessels": {
+        "low": -0.007554206588074808,
+        "high": 0.03479980650666784
+       },
+       "verdict": "no clear difference"
+      },
+      "smooth:published - best rule": {
+       "score": "smooth:published",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": -0.21735486542771204,
+        "low": -0.23491665002707787,
+        "high": -0.1997930808283462,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.23810447085370015,
+        "high": -0.1971733624247825
+       },
+       "vessels": {
+        "low": -0.24453872835498414,
+        "high": -0.1906021208624945
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - best of ours": {
+       "score": "smooth:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.34121158068929497,
+        "low": -0.362920702885891,
+        "high": -0.3195024584926989,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.35650266147774035,
+        "high": -0.32595232283968006
+       },
+       "vessels": {
+        "low": -0.36776535891811774,
+        "high": -0.31467611505049803
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - our joint trees": {
+       "score": "smooth:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.34121158068929497,
+        "low": -0.362920702885891,
+        "high": -0.3195024584926989,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.35650266147774035,
+        "high": -0.32595232283968006
+       },
+       "vessels": {
+        "low": -0.36776535891811774,
+        "high": -0.31467611505049803
+       },
+       "verdict": "trails"
+      },
+      "abrupt:paired - 0.5": {
+       "score": "abrupt:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.35835349964036967,
+        "low": 0.3553153007747706,
+        "high": 0.36139169850596875,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.34580767372305093,
+        "high": 0.3704791884260118
+       },
+       "vessels": {
+        "low": 0.345445037288308,
+        "high": 0.3708540188645129
+       },
+       "verdict": "leads"
+      },
+      "abrupt:paired - best rule": {
+       "score": "abrupt:paired",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": 0.12736852888261121,
+        "low": 0.12547394667996273,
+        "high": 0.1292631110852597,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.11424891567920645,
+        "high": 0.14028041273298672
+       },
+       "vessels": {
+        "low": 0.11411282473950568,
+        "high": 0.14041867011894196
+       },
+       "verdict": "leads"
+      },
+      "abrupt:paired - best of ours": {
+       "score": "abrupt:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": 0.003511813621028259,
+        "low": -0.0035651675498739946,
+        "high": 0.010588794791930513,
+        "positive": 3,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.0035460410807210017,
+        "high": 0.010264135612372704
+       },
+       "vessels": {
+        "low": -0.006483033825746963,
+        "high": 0.013293301992850762
+       },
+       "verdict": "no clear difference"
+      },
+      "abrupt:paired - our joint trees": {
+       "score": "abrupt:paired",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": 0.003511813621028259,
+        "low": -0.0035651675498739946,
+        "high": 0.010588794791930513,
+        "positive": 3,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.0035460410807210017,
+        "high": 0.010264135612372704
+       },
+       "vessels": {
+        "low": -0.006483033825746963,
+        "high": 0.013293301992850762
+       },
+       "verdict": "no clear difference"
+      },
+      "abrupt:published - 0.5": {
+       "score": "abrupt:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.2898863612604087,
+        "low": 0.2860754604331913,
+        "high": 0.29369726208762603,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.27761422822002363,
+        "high": 0.30206970156556107
+       },
+       "vessels": {
+        "low": 0.2770361389091886,
+        "high": 0.3026518125295976
+       },
+       "verdict": "leads"
+      },
+      "abrupt:published - best rule": {
+       "score": "abrupt:published",
+       "other": "rule:speed_step_max",
+       "seeds": {
+        "mean": 0.05890139050265022,
+        "low": 0.055038130515804196,
+        "high": 0.06276465048949624,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.04528151681022838,
+        "high": 0.0723683364540126
+       },
+       "vessels": {
+        "low": 0.04474421080034051,
+        "high": 0.07291150866713694
+       },
+       "verdict": "leads"
+      },
+      "abrupt:published - best of ours": {
+       "score": "abrupt:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.06495532475893273,
+        "low": -0.07014432691451242,
+        "high": -0.059766322603353045,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.07265012060271915,
+        "high": -0.05743499987528712
+       },
+       "vessels": {
+        "low": -0.0742362528616692,
+        "high": -0.05581852938384689
+       },
+       "verdict": "trails"
+      },
+      "abrupt:published - our joint trees": {
+       "score": "abrupt:published",
+       "other": "TREE_E",
+       "seeds": {
+        "mean": -0.06495532475893273,
+        "low": -0.07014432691451242,
+        "high": -0.059766322603353045,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.07265012060271915,
+        "high": -0.05743499987528712
+       },
+       "vessels": {
+        "low": -0.0742362528616692,
+        "high": -0.05581852938384689
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - abrupt:paired": {
+       "score": "smooth:paired",
+       "other": "abrupt:paired",
+       "seeds": {
+        "mean": -0.29475985087071244,
+        "low": -0.32485570404322206,
+        "high": -0.2646639976982028,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.3090428919450645,
+        "high": -0.279765459525713
+       },
+       "vessels": {
+        "low": -0.3280729960316378,
+        "high": -0.26113557169645724
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - abrupt:published": {
+       "score": "smooth:published",
+       "other": "abrupt:published",
+       "seeds": {
+        "mean": -0.27625625593036224,
+        "low": -0.2946817666811694,
+        "high": -0.25783074517955507,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.2923321889081743,
+        "high": -0.2597145953455865
+       },
+       "vessels": {
+        "low": -0.300708966772623,
+        "high": -0.25149487508578827
+       },
+       "verdict": "trails"
+      }
+     }
+    },
+    "hand": {
+     "mean": {
+      "joint:paired": 0.712447453910174,
+      "joint:published": 0.5995435159121119,
+      "smooth:paired": 0.5053275712574492,
+      "smooth:published": 0.46839813989677664,
+      "abrupt:paired": 0.6980433602344076,
+      "abrupt:published": 0.5906001670371381,
+      "rule:motion_gap_mean": 0.9049537082918209,
+      "rule:motion_gap_max": 0.9701492315395116,
+      "rule:speed_max": 0.6363790114720662,
+      "rule:speed_range": 0.6573572158813478,
+      "rule:speed_sd": 0.6368374506632486,
+      "rule:speed_step_mean": 0.6425998210906982,
+      "rule:speed_step_max": 0.6630983670552573,
+      "rule:turn_mean": 0.5895933310190837,
+      "rule:turn_max": 0.6652711868286132,
+      "rule:turn_median": 0.5020779053370158,
+      "rule:implied_speed_range": 0.6455813712396603,
+      "rule:path_over_net": 0.5659007123786941,
+      "rule:distinct_speeds": 0.5092793862024942,
+      "rule:speed_line_residual": 0.6463726997375489,
+      "rule:speed_change_lag1": 0.3622942845026652
+     },
+     "n_vessels": 681,
+     "contrasts": {
+      "joint:paired - 0.5": {
+       "score": "joint:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.21244745391017394,
+        "low": 0.1753290537613058,
+        "high": 0.24956585405904208,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.20088661367517618,
+        "high": 0.22274718824743608
+       },
+       "vessels": {
+        "low": 0.17357035709790364,
+        "high": 0.2509683593646109
+       },
+       "verdict": "leads"
+      },
+      "joint:paired - best rule": {
+       "score": "joint:paired",
+       "other": "rule:motion_gap_max",
+       "seeds": {
+        "mean": -0.25770177762933766,
+        "low": -0.2939552853927919,
+        "high": -0.2214482698658834,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.2716546222821265,
+        "high": -0.24471364272702967
+       },
+       "vessels": {
+        "low": -0.2965476100835366,
+        "high": -0.21919192858528935
+       },
+       "verdict": "trails"
+      },
+      "joint:published - 0.5": {
+       "score": "joint:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.09954351591211194,
+        "low": 0.01804500562570216,
+        "high": 0.18104202619852172,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.09232652257370247,
+        "high": 0.1064169462298136
+       },
+       "vessels": {
+        "low": 0.01772608395686974,
+        "high": 0.18133135867151196
+       },
+       "verdict": "leads"
+      },
+      "joint:published - best rule": {
+       "score": "joint:published",
+       "other": "rule:motion_gap_max",
+       "seeds": {
+        "mean": -0.3706057156273997,
+        "low": -0.4511846224131042,
+        "high": -0.2900268088416952,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.3814039583009524,
+        "high": -0.35952009305068644
+       },
+       "vessels": {
+        "low": -0.45190493003698784,
+        "high": -0.2892678324075089
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - 0.5": {
+       "score": "smooth:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.005327571257449282,
+        "low": -0.023816795864791053,
+        "high": 0.03447193837968962,
+        "positive": 4,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.002026604854497782,
+        "high": 0.008690147674479991
+       },
+       "vessels": {
+        "low": -0.024003138146677615,
+        "high": 0.03466527831025582
+       },
+       "verdict": "no clear difference"
+      },
+      "smooth:paired - best rule": {
+       "score": "smooth:paired",
+       "other": "rule:motion_gap_max",
+       "seeds": {
+        "mean": -0.46482166028206234,
+        "low": -0.49412057975651946,
+        "high": -0.4355227408076052,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.4725545171945316,
+        "high": -0.45694474272478947
+       },
+       "vessels": {
+        "low": -0.4951238674359884,
+        "high": -0.4344823703665947
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - 0.5": {
+       "score": "smooth:published",
+       "other": null,
+       "seeds": {
+        "mean": -0.03160186010322338,
+        "low": -0.07353098435013586,
+        "high": 0.010327264143689112,
+        "positive": 1,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.03618227314608051,
+        "high": -0.027211255452998268
+       },
+       "vessels": {
+        "low": -0.0737804286393437,
+        "high": 0.01055651829665822
+       },
+       "verdict": "no clear difference"
+      },
+      "smooth:published - best rule": {
+       "score": "smooth:published",
+       "other": "rule:motion_gap_max",
+       "seeds": {
+        "mean": -0.501751091642735,
+        "low": -0.5439743952999749,
+        "high": -0.4595277879854951,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.5105701210820681,
+        "high": -0.4929099160754096
+       },
+       "vessels": {
+        "low": -0.5448855633791932,
+        "high": -0.45861208658763714
+       },
+       "verdict": "trails"
+      },
+      "abrupt:paired - 0.5": {
+       "score": "abrupt:paired",
+       "other": null,
+       "seeds": {
+        "mean": 0.19804336023440763,
+        "low": 0.19070991379736993,
+        "high": 0.20537680667144534,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.18780010055802934,
+        "high": 0.20716728240003499
+       },
+       "vessels": {
+        "low": 0.18544559037452296,
+        "high": 0.20974914480142096
+       },
+       "verdict": "leads"
+      },
+      "abrupt:paired - best rule": {
+       "score": "abrupt:paired",
+       "other": "rule:motion_gap_max",
+       "seeds": {
+        "mean": -0.272105871305104,
+        "low": -0.2794900086954997,
+        "high": -0.26472173391470827,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.28526190243659355,
+        "high": -0.2597487045875502
+       },
+       "vessels": {
+        "low": -0.2871925091059184,
+        "high": -0.2577105576827594
+       },
+       "verdict": "trails"
+      },
+      "abrupt:published - 0.5": {
+       "score": "abrupt:published",
+       "other": null,
+       "seeds": {
+        "mean": 0.09060016703713816,
+        "low": 0.05030951227156192,
+        "high": 0.1308908218027144,
+        "positive": 5,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": 0.08348497374786573,
+        "high": 0.09760557694231944
+       },
+       "vessels": {
+        "low": 0.04968607610280896,
+        "high": 0.13149530891705422
+       },
+       "verdict": "leads"
+      },
+      "abrupt:published - best rule": {
+       "score": "abrupt:published",
+       "other": "rule:motion_gap_max",
+       "seeds": {
+        "mean": -0.37954906450237347,
+        "low": -0.41894446064409985,
+        "high": -0.3401536683606471,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.3903801211630507,
+        "high": -0.3683409953135773
+       },
+       "vessels": {
+        "low": -0.4204062428869652,
+        "high": -0.3385903285342751
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - abrupt:paired": {
+       "score": "smooth:paired",
+       "other": "abrupt:paired",
+       "seeds": {
+        "mean": -0.19271578897695835,
+        "low": -0.21992354727393063,
+        "high": -0.16550803067998607,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.20318953367818077,
+        "high": -0.18099558130454207
+       },
+       "vessels": {
+        "low": -0.22186988713850073,
+        "high": -0.16309104628725674
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - abrupt:published": {
+       "score": "smooth:published",
+       "other": "abrupt:published",
+       "seeds": {
+        "mean": -0.12220202714036152,
+        "low": -0.19491119370109028,
+        "high": -0.04949286057963277,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.13060148085335782,
+        "high": -0.1134277981430318
+       },
+       "vessels": {
+        "low": -0.19539474347629596,
+        "high": -0.04896535602231181
+       },
+       "verdict": "trails"
+      }
+     }
+    },
+    "dead": {
+     "mean": {
+      "joint:paired": 0.22769031781659513,
+      "joint:published": 0.20056506931467005,
+      "smooth:paired": 0.030079523971913047,
+      "smooth:published": 0.14551249625329415,
+      "abrupt:paired": 0.40078389961728755,
+      "abrupt:published": 0.2848096528135563,
+      "rule:motion_gap_mean": 0.5063631180744442,
+      "rule:motion_gap_max": 0.5021022208481719,
+      "rule:speed_max": 0.46391682651169275,
+      "rule:speed_range": 0.33706076115414063,
+      "rule:speed_sd": 0.2986189575699659,
+      "rule:speed_step_mean": 0.24444811598454566,
+      "rule:speed_step_max": 0.4000016452043802,
+      "rule:turn_mean": 0.24929550963347777,
+      "rule:turn_max": 0.3906509730885822,
+      "rule:turn_median": 0.012102793718389092,
+      "rule:implied_speed_range": 0.41014985631343936,
+      "rule:path_over_net": 0.34703679899182716,
+      "rule:distinct_speeds": 0.26152695033617834,
+      "rule:speed_line_residual": 0.31185828162596224,
+      "rule:speed_change_lag1": 0.451408414137289
+     },
+     "n_vessels": 681,
+     "contrasts": {
+      "joint:paired - 0.5": {
+       "score": "joint:paired",
+       "other": null,
+       "seeds": {
+        "mean": -0.2723096821834049,
+        "low": -0.3152204369576512,
+        "high": -0.22939892740915865,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.28264697273312034,
+        "high": -0.26219596704511317
+       },
+       "vessels": {
+        "low": -0.3164480153101184,
+        "high": -0.22822317507302012
+       },
+       "verdict": "trails"
+      },
+      "joint:paired - best rule": {
+       "score": "joint:paired",
+       "other": "rule:motion_gap_mean",
+       "seeds": {
+        "mean": -0.27867280025784913,
+        "low": -0.32157639667007704,
+        "high": -0.23576920384562125,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.28928951973801414,
+        "high": -0.2682652533139733
+       },
+       "vessels": {
+        "low": -0.3228704621600793,
+        "high": -0.23452491674694553
+       },
+       "verdict": "trails"
+      },
+      "joint:published - 0.5": {
+       "score": "joint:published",
+       "other": null,
+       "seeds": {
+        "mean": -0.29943493068533,
+        "low": -0.44402859091942204,
+        "high": -0.15484127045123797,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.30621836010760856,
+        "high": -0.29302336591908856
+       },
+       "vessels": {
+        "low": -0.4441876214880197,
+        "high": -0.15469918961684423
+       },
+       "verdict": "trails"
+      },
+      "joint:published - best rule": {
+       "score": "joint:published",
+       "other": "rule:motion_gap_mean",
+       "seeds": {
+        "mean": -0.30579804875977423,
+        "low": -0.4503676186353617,
+        "high": -0.1612284788841868,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.3127697348013744,
+        "high": -0.2993078693789474
+       },
+       "vessels": {
+        "low": -0.4505356214224212,
+        "high": -0.16108287000368218
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - 0.5": {
+       "score": "smooth:paired",
+       "other": null,
+       "seeds": {
+        "mean": -0.46992047602808695,
+        "low": -0.5093868302156533,
+        "high": -0.43045412184052056,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.47339533533220324,
+        "high": -0.4665075477032458
+       },
+       "vessels": {
+        "low": -0.5095395088285206,
+        "high": -0.430306826958493
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - best rule": {
+       "score": "smooth:paired",
+       "other": "rule:motion_gap_mean",
+       "seeds": {
+        "mean": -0.4762835941025312,
+        "low": -0.5160099386612174,
+        "high": -0.436557249543845,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.4799041758819078,
+        "high": -0.4729126941348114
+       },
+       "vessels": {
+        "low": -0.5161745838673466,
+        "high": -0.4364144905436621
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - 0.5": {
+       "score": "smooth:published",
+       "other": null,
+       "seeds": {
+        "mean": -0.3544875037467058,
+        "low": -0.5101399809566624,
+        "high": -0.19883502653674925,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.3612573002141484,
+        "high": -0.34742717724548916
+       },
+       "vessels": {
+        "low": -0.5102871308509022,
+        "high": -0.19867498219628668
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - best rule": {
+       "score": "smooth:published",
+       "other": "rule:motion_gap_mean",
+       "seeds": {
+        "mean": -0.3608506218211501,
+        "low": -0.5165459589951578,
+        "high": -0.20515528464714242,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.367672899257526,
+        "high": -0.35389893794005733
+       },
+       "vessels": {
+        "low": -0.5166953570134138,
+        "high": -0.2050001680954372
+       },
+       "verdict": "trails"
+      },
+      "abrupt:paired - 0.5": {
+       "score": "abrupt:paired",
+       "other": null,
+       "seeds": {
+        "mean": -0.09921610038271246,
+        "low": -0.2471123299781977,
+        "high": 0.048680129212772774,
+        "positive": 1,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.10958392225770096,
+        "high": -0.08851543814717582
+       },
+       "vessels": {
+        "low": -0.24747528714357386,
+        "high": 0.04906673375812638
+       },
+       "verdict": "no clear difference"
+      },
+      "abrupt:paired - best rule": {
+       "score": "abrupt:paired",
+       "other": "rule:motion_gap_mean",
+       "seeds": {
+        "mean": -0.10557921845715668,
+        "low": -0.25325984171990346,
+        "high": 0.04210140480559013,
+        "positive": 1,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.11651664600260986,
+        "high": -0.09470635319873162
+       },
+       "vessels": {
+        "low": -0.2536643082149894,
+        "high": 0.04250111678760571
+       },
+       "verdict": "no clear difference"
+      },
+      "abrupt:published - 0.5": {
+       "score": "abrupt:published",
+       "other": null,
+       "seeds": {
+        "mean": -0.21519034718644373,
+        "low": -0.40688902370007135,
+        "high": -0.0234916706728161,
+        "positive": 1,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.22378055503203081,
+        "high": -0.20687299449097807
+       },
+       "vessels": {
+        "low": -0.40708139504409346,
+        "high": -0.023311320367624344
+       },
+       "verdict": "trails"
+      },
+      "abrupt:published - best rule": {
+       "score": "abrupt:published",
+       "other": "rule:motion_gap_mean",
+       "seeds": {
+        "mean": -0.22155346526088793,
+        "low": -0.41323955836601467,
+        "high": -0.029867372155761157,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.23038893219114084,
+        "high": -0.21315995227385431
+       },
+       "vessels": {
+        "low": -0.41344307875203784,
+        "high": -0.02968369340984614
+       },
+       "verdict": "trails"
+      },
+      "smooth:paired - abrupt:paired": {
+       "score": "smooth:paired",
+       "other": "abrupt:paired",
+       "seeds": {
+        "mean": -0.3707043756453745,
+        "low": -0.5242134191905345,
+        "high": -0.21719533210021447,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.3821142876065701,
+        "high": -0.3597032997819239
+       },
+       "vessels": {
+        "low": -0.5246368690998497,
+        "high": -0.2168016462338945
+       },
+       "verdict": "trails"
+      },
+      "smooth:published - abrupt:published": {
+       "score": "smooth:published",
+       "other": "abrupt:published",
+       "seeds": {
+        "mean": -0.13929715656026215,
+        "low": -0.24769221145707476,
+        "high": -0.030902101663449547,
+        "positive": 0,
+        "n": 5
+       },
+       "vessels_alone": {
+        "low": -0.1489174163969351,
+        "high": -0.1296873450876957
+       },
+       "vessels": {
+        "low": -0.2481182819238979,
+        "high": -0.030476954379686838
+       },
+       "verdict": "trails"
+      }
+     }
+    }
+   },
+   "found": {
+    "smooth": {
+     "joint:paired": 0.03901214563784801,
+     "joint:published": 0.02219839133720157,
+     "smooth:paired": 0.045440808570751286,
+     "smooth:published": 0.03184726845176477,
+     "abrupt:paired": 0.020144783723726346,
+     "abrupt:published": 0.019618090516623013,
+     "rule:motion_gap_mean": 0.01026595295695914,
+     "rule:motion_gap_max": 0.01026595295695914,
+     "rule:speed_max": 0.01052033755792974,
+     "rule:speed_range": 0.011029699710083229,
+     "rule:speed_sd": 0.010735630894723323,
+     "rule:speed_step_mean": 0.011029250283990322,
+     "rule:speed_step_max": 0.010168115008977623,
+     "rule:turn_mean": 0.010676673074741128,
+     "rule:turn_max": 0.009619996213787393,
+     "rule:turn_median": 0.010441954183158766,
+     "rule:implied_speed_range": 0.010188172588467811,
+     "rule:path_over_net": 0.009777739086549322,
+     "rule:distinct_speeds": 0.017492693691318575,
+     "rule:speed_line_residual": 0.010559543478120239,
+     "rule:speed_change_lag1": 0.05091168960490156
+    },
+    "abrupt": {
+     "joint:paired": 0.1127227323405366,
+     "joint:published": 0.04722547928018017,
+     "smooth:paired": 0.009938730153151847,
+     "smooth:published": 0.012154327942600258,
+     "abrupt:paired": 0.1767893395863173,
+     "abrupt:published": 0.052081755449225976,
+     "rule:motion_gap_mean": 0.010263278419972665,
+     "rule:motion_gap_max": 0.010263278419972665,
+     "rule:speed_max": 0.01091513246079343,
+     "rule:speed_range": 0.01114366690571422,
+     "rule:speed_sd": 0.010295845891133141,
+     "rule:speed_step_mean": 0.010915005382711155,
+     "rule:speed_step_max": 0.01039372594283857,
+     "rule:turn_mean": 0.010818386244275455,
+     "rule:turn_max": 0.008895438083055625,
+     "rule:turn_median": 0.010623073744275456,
+     "rule:implied_speed_range": 0.010100996475685586,
+     "rule:path_over_net": 0.009448392266500573,
+     "rule:distinct_speeds": 0.010361827538172524,
+     "rule:speed_line_residual": 0.010165685872634122,
+     "rule:speed_change_lag1": 0.002702794408142821
+    },
+    "newsteps": {
+     "joint:paired": 0.1447925148461298,
+     "joint:published": 0.05886696378710006,
+     "smooth:paired": 0.009038884527912011,
+     "smooth:published": 0.011822230657219917,
+     "abrupt:paired": 0.26086987047304644,
+     "abrupt:published": 0.101363855247776,
+     "rule:motion_gap_mean": 0.01025942032841273,
+     "rule:motion_gap_max": 0.01025942032841273,
+     "rule:speed_max": 0.01094341989122627,
+     "rule:speed_range": 0.010992367307069126,
+     "rule:speed_sd": 0.010699064468025645,
+     "rule:speed_step_mean": 0.011040909050070111,
+     "rule:speed_step_max": 0.010259444228586484,
+     "rule:turn_mean": 0.010552651700243864,
+     "rule:turn_max": 0.009330969905129249,
+     "rule:turn_median": 0.010014969397888544,
+     "rule:implied_speed_range": 0.0101616208407617,
+     "rule:path_over_net": 0.007766703392770025,
+     "rule:distinct_speeds": 0.010553415665597723,
+     "rule:speed_line_residual": 0.010454732758426896,
+     "rule:speed_change_lag1": 0.0020521179793518904
+    },
+    "hand": {
+     "joint:paired": 0.2708675876040363,
+     "joint:published": 0.12747663092077544,
+     "smooth:paired": 0.014683216625539834,
+     "smooth:published": 0.02835766814607955,
+     "abrupt:paired": 0.29772272228060603,
+     "abrupt:published": 0.12838777100529122,
+     "rule:motion_gap_mean": 0.2789412041289682,
+     "rule:motion_gap_max": 0.3920319242684052,
+     "rule:speed_max": 0.21823117101397937,
+     "rule:speed_range": 0.22767119563787266,
+     "rule:speed_sd": 0.040464243930646064,
+     "rule:speed_step_mean": 0.01972856684731273,
+     "rule:speed_step_max": 0.2635762230973127,
+     "rule:turn_mean": 0.011330129347312734,
+     "rule:turn_max": 0.2980814314306462,
+     "rule:turn_median": 0.010321014763979402,
+     "rule:implied_speed_range": 0.08621033449520439,
+     "rule:path_over_net": 0.009799958720207495,
+     "rule:distinct_speeds": 0.009279141320300529,
+     "rule:speed_line_residual": 0.07353716059731275,
+     "rule:speed_change_lag1": 0.006837941847312736
+    },
+    "dead": {
+     "joint:paired": 0.0012698651990718124,
+     "joint:published": 0.00019540791402051784,
+     "smooth:paired": 0.0,
+     "smooth:published": 9.770395701025892e-05,
+     "abrupt:paired": 0.021100763490394733,
+     "abrupt:published": 0.0008794311670845163,
+     "rule:motion_gap_mean": 0.010259920272697657,
+     "rule:motion_gap_max": 0.010162216315687398,
+     "rule:speed_max": 0.008599191538574549,
+     "rule:speed_range": 0.007328610034490512,
+     "rule:speed_sd": 0.0026383417681504805,
+     "rule:speed_step_mean": 0.0005863671430356667,
+     "rule:speed_step_max": 0.006840090109467549,
+     "rule:turn_mean": 0.0006837845780410356,
+     "rule:turn_max": 0.0037132286962374417,
+     "rule:turn_median": 0.0,
+     "rule:implied_speed_range": 0.010259920272697657,
+     "rule:path_over_net": 0.0004884243710307767,
+     "rule:distinct_speeds": 0.0,
+     "rule:speed_line_residual": 0.002345038789135332,
+     "rule:speed_change_lag1": 0.006253675119449955
+    }
+   },
+   "failed_starts": {
+    "joint": 0,
+    "smooth": 0,
+    "abrupt": 0
+   }
+  }
+ }
+}

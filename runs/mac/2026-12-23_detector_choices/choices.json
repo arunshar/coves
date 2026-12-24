@@ -1,0 +1,34 @@
+{
+ "chosen": {
+  "multirocket": "motion",
+  "agrebi": "absolute_norm",
+  "omni": "motion",
+  "forest": "default"
+ },
+ "means": {
+  "multirocket": {
+   "motion": 0.8204596723256417,
+   "state": 0.8155967304872838
+  },
+  "agrebi": {
+   "absolute": 0.7654521781399328,
+   "relative": 0.7385501184944765,
+   "absolute_norm": 0.7719475712810799,
+   "relative_norm": 0.6686662927462379
+  }
+ },
+ "records": {
+  "runs/mac/2026-12-23_detector_choose_multirocket_motion_seed40": "a5e73aab3477bb4c2cefe72414d8b31f67e9ce50092ec2563f0852fa2c65999b",
+  "runs/mac/2026-12-23_detector_choose_multirocket_motion_seed41": "60cca3ed3f47e24e96c205f20854740e294f2851cff0154db01f5fd0fb8b3f8a",
+  "runs/mac/2026-12-23_detector_choose_multirocket_state_seed40": "d8e0f7a11d8d859c99644c0020ba076a5d74fd1acfeba6787fee56383043615b",
+  "runs/mac/2026-12-23_detector_choose_multirocket_state_seed41": "22cac4cf994da7b2b6ab85df7633981b1d7370f6b1bf5869ff51e874815f2d7c",
+  "runs/mac/2026-12-23_detector_choose2_agrebi_absolute_norm_seed40": "93756040cc7b122f5639a3fbd88e77d7490d842ef43a78ca25943513e672c6c5",
+  "runs/mac/2026-12-23_detector_choose2_agrebi_absolute_norm_seed41": "5fe34b8f379a0a6be4d9bd662583bbd2ca5007b18066e04ab69b47f95f0e2100",
+  "runs/mac/2026-12-23_detector_choose2_agrebi_absolute_seed40": "d12f73d340acd14f9f9adc06f0456cf969e05321ecd9e79b763de4df2ab43f77",
+  "runs/mac/2026-12-23_detector_choose2_agrebi_absolute_seed41": "ca3d344b5c5dfe0ef0e81423d068bf8f7fd51d374761f8dc56908767ca89f6e7",
+  "runs/mac/2026-12-23_detector_choose2_agrebi_relative_norm_seed40": "4d493c71871dac687f0b04a64ac4e2eee4cc0e33e4457607458323a83f301067",
+  "runs/mac/2026-12-23_detector_choose2_agrebi_relative_norm_seed41": "f1409c0fcebcbe2861ac66f9760661f99f4f0e17641e729d57477ff53c131035",
+  "runs/mac/2026-12-23_detector_choose2_agrebi_relative_seed40": "0c8cc240424a6a9434f6210a21af8e913aecfd3e06e8a6fd97315402f8127c29",
+  "runs/mac/2026-12-23_detector_choose2_agrebi_relative_seed41": "57aa751f9003fc3aaa4430c52d0a7580398afe5d410141060bd96059af1bc43d"
+ }
+}

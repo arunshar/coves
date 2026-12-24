@@ -23,7 +23,7 @@ The last command should report one difference. `fig_example.dat` holds the examp
 First get the curated files. Run these commands in the top folder of the repository. They download `coves-data.zip` (112 MB) and put its files into `data/physbench/`.
 
 ```bash
-curl -L -o coves-data.zip https://github.com/arunshar/coves/releases/download/v1.0.1/coves-data.zip
+curl -L -o coves-data.zip https://github.com/arunshar/coves/releases/download/v1.0.2/coves-data.zip
 mkdir -p data/physbench
 unzip -j coves-data.zip -d data/physbench
 ```
@@ -48,6 +48,8 @@ hand-coded spoofs           none     0.514  0.977  0.977     0.011  0.633  0.633
 dead reckoning              none     0.386  0.504  0.501     0.015  0.010  0.010  motion_gap_mean, motion_gap_mean
 ```
 
+The file `ais_2023_11_15_fresh_T64.npz` holds a second test day, 15 November 2023. Its vessels appear on none of the five other days. Pass it to `--test` to see whether a result repeats.
+
 The columns are the detector, the best untrained rule and the consistency rule. To test a detector of your own, write a function `fit(x, y, seed)` that returns a scoring function, and pass it as `--detector my_module:fit`. The label is 1 for a spoofed window, and a higher score must mean more suspicious. A window is an array `(64, 5)` with seconds, latitude, longitude, speed in knots and course in degrees. The windows come to your function in shuffled batches, and no batch holds a window together with its own spoof.
 
 This example trains on genuine windows only. Save it as `my_module.py` in the top folder, or add the folder of your module to `PYTHONPATH`.
@@ -70,7 +72,7 @@ With the command above it scores an AUC of 0.627, 0.591 and 0.612 on the first t
 ## Contents
 
 - **`coves/physbench/`:** the benchmark. `windows.py` curates raw AIS files, `spoofs.py` makes the spoofs, `features.py` holds the untrained rules, the mark rules and the network inputs, `study.py` trains and tests the detectors, `matched.py` holds the matched tests, and `benchmark.py` is the entry point for new detectors.
-- **`coves/baselines/`:** a PyTorch reimplementation of GeoTrackNet, and a wrapper that loads the authors' TrAISformer code from a local copy.
+- **`coves/baselines/`:** PyTorch reimplementations of GeoTrackNet, OmniAnomaly and the GRU of Agrebi et al., a wrapper that loads the authors' TrAISformer code from a local copy, and wrappers of MultiRocket-Hydra (aeon) and the isolation forest (scikit-learn).
 - **`coves/data/`, `coves/first/`, `coves/eval/`, `coves/models/`:** the first benchmark of the paper and shared helpers.
 - **`scripts/`:** one script per study. `run_seeds.sh` runs five seeds at once and merges them.
 - **`runs/mac/`:** the run records that the tables and numbers read. `RUNS.md` lists the script and the settings of each one.
@@ -80,9 +82,9 @@ With the command above it scores an AUC of 0.627, 0.591 and 0.612 on the first t
 
 ## Data
 
-The curated files of the benchmark come as a second download, `coves-data.zip` (112 MB). They hold a rank in place of the identifier of each vessel. You can also build them from the raw files, which are 1.7 GB as downloads for the five days. One day takes about one minute. The curated windows are under CC0 1.0, as is their source. `INPUT_SHA256.txt` gives the SHA-256 of every raw file and of every file that the code builds, with the public identifiers.
+The curated files of the benchmark come as a second download, `coves-data.zip` (112 MB). They hold a rank in place of the identifier of each vessel. You can also build them from the raw files, which are 2.0 GB as downloads for the six days. One day takes about one minute. The curated windows are under CC0 1.0, as is their source. `INPUT_SHA256.txt` gives the SHA-256 of every raw file and of every file that the code builds, with the public identifiers.
 
-- **AIS data:** NOAA publishes one file per day. The 2023 and 2024 files are under `https://coast.noaa.gov/htdata/CMSP/AISDataHandler/`, for example `https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_01_01.zip`. The 2025 file is `https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/ais-2025-01-01.csv.zst`. The benchmark uses 1 and 2 January, 1 April, 15 July and 1 October 2023. The case study adds 31 December 2024 and 1 January 2025.
+- **AIS data:** NOAA publishes one file per day. The 2023 and 2024 files are under `https://coast.noaa.gov/htdata/CMSP/AISDataHandler/`, for example `https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_01_01.zip`. The 2025 file is `https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/ais-2025-01-01.csv.zst`. The benchmark uses 1 and 2 January, 1 April, 15 July, 1 October and 15 November 2023. The case study adds 31 December 2024 and 1 January 2025.
 - **Published benchmark:** the audit reads `omad_data.zip`, which Hwang et al. (arXiv 2606.29721) link from their repository, https://github.com/snudial/open-maritime-anomaly-detection. Put it in `data/external/`.
 - **TrAISformer:** put `models.py` of `github.com/CIA-Oceanix/TrAISformer`, commit 433de392, in `data/external/TrAISformer/`.
 
@@ -98,7 +100,13 @@ The strict test set removes every vessel that appears in the raw files of the de
 python scripts/strict_new_vessels.py data/physbench/ais_2023_10_01_T64.npz data/physbench/ais_2023_10_01_strict_T64.npz data/raw/AIS_2023_01_01/AIS_2023_01_01.csv data/raw/AIS_2023_01_02/AIS_2023_01_02.csv data/raw/AIS_2023_04_01/AIS_2023_04_01.csv data/raw/AIS_2023_07_15/AIS_2023_07_15.csv
 ```
 
-The recorded runs used curated files of an earlier form. They stored the time with a constant offset, and the files of the development days were saved before the last filter was added. Every script applies the filter again when it loads a file. We compared both forms for all six files, and after loading they hold the same windows apart from that offset. No score reads the offset. `INPUT_SHA256.txt` lists the files that this code builds, and the records leave out the hashes of the earlier form.
+The file of the second test day also leaves out the vessels of 1 October:
+
+```bash
+python scripts/strict_new_vessels.py data/physbench/ais_2023_11_15_T64.npz data/physbench/ais_2023_11_15_fresh_T64.npz data/raw/AIS_2023_01_01/AIS_2023_01_01.csv data/raw/AIS_2023_01_02/AIS_2023_01_02.csv data/raw/AIS_2023_04_01/AIS_2023_04_01.csv data/raw/AIS_2023_07_15/AIS_2023_07_15.csv data/raw/AIS_2023_10_01/AIS_2023_10_01.csv
+```
+
+Except for the second test day, the recorded runs used curated files of an earlier form. They stored the time with a constant offset, and the files of the development days were saved before the last filter was added. Every script applies the filter again when it loads a file. We compared both forms for the six files of the first five days, and after loading they hold the same windows apart from that offset. No score reads the offset. `INPUT_SHA256.txt` lists the files that this code builds, and the records leave out the hashes of the earlier form.
 
 The first benchmark uses other windows. This command builds one day. The file stores the path of its source, so its hash matches the list only with these names:
 
@@ -113,6 +121,16 @@ SEEDS="20 21 22 23 24" bash scripts/run_seeds.sh runs/new/main scripts/physbench
 ```
 
 The recorded run took about half an hour on a laptop with a 14-core processor.
+
+## Run the published detectors
+
+MultiRocket-Hydra and the isolation forest need two more packages (`pip install -r requirements-detectors.txt`). Their tests are skipped without them. This command runs one seed of one detector:
+
+```bash
+python scripts/detector_study.py seed --detector agrebi --variant absolute_norm --seed 20 --threads 2 --choices runs/mac/2026-12-23_detector_choices/choices.json --caches data/physbench/ais_2023_01_01_T64.npz data/physbench/ais_2023_01_02_T64.npz data/physbench/ais_2023_04_01_T64.npz data/physbench/ais_2023_07_15_T64.npz --test-caches data/physbench/ais_2023_10_01_strict_T64.npz --out runs/new/agrebi_seed20
+```
+
+`--detector` takes `multirocket`, `agrebi`, `omni` or `forest`, and `RUNS.md` lists the variants. MultiRocket-Hydra needs about 15 GB of memory. The thread count can change the scores of the Agrebi GRU by about 0.02, because that network starts to learn late.
 
 ## Limits of this release
 

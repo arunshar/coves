@@ -1303,6 +1303,245 @@ def check_text_signs(items: dict[str, str]) -> None:
                 raise ValueError(f"{name.format(detector)} has sign {got}, and the text says {want}")
 
 
+PUBLISHED = "2026-12-23_detector_"
+LONG = "agrebi_absolute_norm_long_arms"  # trained later, with all three arms
+PUBLISHED_GROUPS = {"Held": ("smooth", HELD_OUT), "Abrupt": ("abrupt", ABRUPT), "New": ("newsteps", ("diag_step", "box"))}
+HAND_SHAPES = ("speed_spike", "heading_jump", "teleport")
+SUPERVISED_ROWS = (("MultiRocket-Hydra", "multirocket_motion", "paired", "Mrh"), ("GRU of Agrebi et al.", "agrebi_absolute_norm", "logit", "Agr"))
+# (label, record, score, training) of every row of the appendix table, grouped by detector
+PUBLISHED_FORMS = (
+    ("MultiRocket-Hydra (chosen form)", (("motion, joint", "multirocket_motion", "joint:paired"), ("motion, smooth", "multirocket_motion", "smooth:paired"),
+                                         ("motion, abrupt", "multirocket_motion", "abrupt:paired"), ("motion, joint, published penalties", "multirocket_motion", "joint:published"),
+                                         ("state, joint", "multirocket_state", "joint:paired"), ("state, joint, published penalties", "multirocket_state", "joint:published"))),
+    ("GRU of Agrebi et al.", (("absolute position, joint", "agrebi_absolute_norm", "joint:logit"), ("absolute position, smooth", "agrebi_absolute_norm", "smooth:logit"),
+                              ("absolute position, abrupt", "agrebi_absolute_norm", "abrupt:logit"), ("longer training, joint", LONG, "joint:logit"),
+                              ("longer training, smooth", LONG, "smooth:logit"), ("longer training, abrupt", LONG, "abrupt:logit"),
+                              ("longer training, joint, first run", "agrebi_absolute_norm_long", "joint:logit"),
+                              ("relative position, joint", "agrebi_relative_norm", "joint:logit"), ("notebook inputs, joint", "agrebi_absolute_norm_notebook", "joint:logit"),
+                              ("predicted position, joint", "agrebi_absolute_norm_predicted", "joint:logit"))),
+    ("OmniAnomaly", (("motion, mean step", "omni_motion", "genuine:mean"), ("motion, largest step", "omni_motion", "genuine:max"), ("motion, last step", "omni_motion", "genuine:last"),
+                     ("state, mean step", "omni_state", "genuine:mean"), ("state, largest step", "omni_state", "genuine:max"), ("state, last step", "omni_state", "genuine:last"))),
+    ("Isolation forest", (("15 rules", "forest_default", "genuine:rules"), ("8 channels", "forest_default", "genuine:channels"))))
+READINGS = {"multirocket": ("multirocket_motion", "multirocket_state"), "one_class": ("omni_motion", "omni_state", "forest_default"),
+            "agrebi_a": ("agrebi_absolute_norm", "agrebi_relative_norm"),
+            "agrebi_b": ("agrebi_absolute_norm_notebook", "agrebi_absolute_norm_predicted", "agrebi_absolute_norm_long")}
+
+
+def published_mean(rec: Records, form: str, score: str, shapes, table: str = "auc") -> float:
+    r = rec.get((PUBLISHED if form != LONG else "2026-12-24_detector_") + form, "detector.json")["result"]
+    if r["seeds"] != rec.result(JOINT_RUN["Cnn"])["config"]["seeds"]:
+        raise ValueError(f"{form} used other seeds than our detectors")
+    return float(np.mean([r[table][f][score] for f in shapes]))
+
+
+def published_contrast(rec: Records, form: str, group: str, name: str) -> dict:
+    if form == LONG:
+        res, form = rec.get("2026-12-24_detector_readings_agrebi_long_arms", "readings.json")["result"], form.removesuffix("_arms")
+    else:
+        res = rec.get(PUBLISHED + "readings_" + next(f for f, forms in READINGS.items() if form in forms), "readings.json")["result"]
+    return res[form.replace("_", " ", 1)]["groups"][PUBLISHED_GROUPS[group][0]]["contrasts"][name]
+
+
+def published_rows(rec: Records, num: Numbers) -> str:
+    """The two supervised published detectors, as rows of the main table."""
+    lines = []
+    for label, form, score, tag in SUPERVISED_ROWS:
+        cells = []
+        for group, (_, shapes) in PUBLISHED_GROUPS.items():
+            vals = {a: published_mean(rec, form, f"{a}:{score}", shapes) for a in ("abrupt", "smooth", "joint")}
+            cells += [f"\\textbf{{{auc(v)}}}" if v == max(vals.values()) else auc(v) for v in vals.values()]
+            for a, v in vals.items():
+                num.add(f"Pub{group}{tag}{a.capitalize()}", auc(v))
+            for name, other in (("Rule", "best rule"), ("Ours", "best of ours"), ("Trees", "our joint trees")):
+                c = published_contrast(rec, form, group, f"joint:{score} - {other}")
+                num.add(f"Pub{group}{tag}JointMinus{name}", span(c["seeds"]["mean"], c["vessels"]["low"], c["vessels"]["high"]))
+            c = published_contrast(rec, form, group, f"smooth:{score} - abrupt:{score}")
+            num.add(f"Pub{group}{tag}TreesGap", auc(-published_contrast(rec, form, group, f"joint:{score} - our joint trees")["seeds"]["mean"]))
+            num.add(f"Pub{group}{tag}SmoothMinusAbrupt", span(c["seeds"]["mean"], c["vessels"]["low"], c["vessels"]["high"]))
+            num.add(f"Pub{group}{tag}AbruptMinusSmooth", span(-c["seeds"]["mean"], -c["vessels"]["high"], -c["vessels"]["low"]))
+        lines.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    want = {("multirocket_motion", "joint:paired"): ("trails", "leads", "leads"), ("agrebi_absolute_norm", "joint:logit"): ("no clear difference",) * 3}
+    for (form, score), verdicts in want.items():
+        got = tuple(published_contrast(rec, form, g, f"{score} - best rule")["verdict"] for g in PUBLISHED_GROUPS)
+        if got != verdicts:
+            raise ValueError(f"the text on {form} against the best rule no longer holds: {got}")
+    for _, form, score, _ in SUPERVISED_ROWS:
+        got = tuple(published_contrast(rec, form, g, f"smooth:{score} - abrupt:{score}")["verdict"] for g in PUBLISHED_GROUPS)
+        if got != ("leads", "trails", "trails"):
+            raise ValueError(f"the text says that the skill of {form} follows the training shape: {got}")
+    return "\n".join(lines) + "\n"
+
+
+def published_table(rec: Records, num: Numbers) -> str:
+    """Every form of the four published detectors: AUC and share found on the three groups, and AUC outside the generator."""
+    groups, lines, found = [g[1] for g in PUBLISHED_GROUPS.values()], [], []
+    for title, forms in PUBLISHED_FORMS:
+        lines += [("\\addlinespace\n" if lines else "") + f"\\multicolumn{{9}}{{l}}{{\\emph{{{title}}}}} \\\\"]
+        for label, form, score in forms:
+            share = [published_mean(rec, form, score, g, "tpr") for g in groups]
+            found.append(share[0])
+            lines.append(f"{label} & " + " & ".join([auc(published_mean(rec, form, score, g)) for g in groups] + [f"{100 * v:.1f}" for v in share]
+                                                    + [auc(published_mean(rec, form, score, HAND_SHAPES)), auc(published_mean(rec, form, score, ("dead_reckoning",)))]) + " \\\\")
+    num.add("PubMostSmoothFound", pct(max(found)))
+    trees = float(np.mean(rec.result(STUDY["Strict"])["tpr_unseen"]["TREE_C"])) if "tpr_unseen" in rec.result(STUDY["Strict"]) else None
+    if trees is not None and max(found) >= trees:
+        raise ValueError("a published detector finds more smooth spoofs than our trees, so the abstract must quote it")
+    for tag, form, score in (("OmniMean", "omni_motion", "genuine:mean"), ("OmniMax", "omni_motion", "genuine:max"), ("ForestRules", "forest_default", "genuine:rules"),
+                             ("AgrLong", LONG, "joint:logit"), ("AgrRelative", "agrebi_relative_norm", "joint:logit"),
+                             ("MrhPublished", "multirocket_motion", "joint:published")):
+        for g, (_, shapes) in PUBLISHED_GROUPS.items():
+            num.add(f"Pub{g}{tag}", auc(published_mean(rec, form, score, shapes)))
+            c = published_contrast(rec, form, g, f"{score} - best rule")
+            num.add(f"Pub{g}{tag}MinusRule", span(c["seeds"]["mean"], c["vessels"]["low"], c["vessels"]["high"]))
+        num.add(f"PubDead{tag}", auc(published_mean(rec, form, score, ("dead_reckoning",))))
+    for form, scores in (("omni_motion", ("mean", "max", "last")), ("omni_state", ("mean", "max", "last")), ("forest_default", ("rules", "channels"))):
+        for s in scores:
+            for g in PUBLISHED_GROUPS:
+                for other in ("best rule", "our joint trees"):
+                    if published_contrast(rec, form, g, f"genuine:{s} - {other}")["verdict"] != "trails":
+                        raise ValueError(f"the text says that {form} {s} trails the {other} everywhere")
+    arms = tuple(published_contrast(rec, LONG, g, "smooth:logit - abrupt:logit")["verdict"] for g in PUBLISHED_GROUPS)
+    if arms != ("leads", "trails", "trails"):
+        raise ValueError(f"the text says that the longer Agrebi GRU follows the training shape: {arms}")
+    for form in (LONG, "agrebi_absolute_norm_long", "agrebi_relative_norm"):
+        if any(published_contrast(rec, form, g, "joint:logit - best rule")["verdict"] != "leads" for g in PUBLISHED_GROUPS):
+            raise ValueError(f"the text names {form} as a form that leads the best rule in all three groups")
+    every = [("multirocket_motion", "joint:paired"), ("multirocket_state", "joint:paired")] + [(f, "joint:logit") for f in ("agrebi_absolute_norm", LONG, *READINGS["agrebi_b"], "agrebi_relative_norm")]
+    if any(published_contrast(rec, f, g, f"{s} - best of ours")["verdict"] == "leads" for f, s in every for g in PUBLISHED_GROUPS):
+        raise ValueError("a published detector leads the best of ours, and the text says that none does")
+    sizes = rec.get("2026-12-23_null_by_size", "null_by_size.json")["result"]["paired"]
+    if sizes["reading"] != "S2":
+        raise ValueError("the text on the null check of MultiRocket-Hydra follows Reading S2")
+    for size, word in (("0.005", "Tiny"), ("0.02", "Small"), ("0.05", "Usual"), ("0.1", "Large")):
+        num.add(f"PubNull{word}", auc(float(np.mean(list(sizes["auc"][size].values())))))
+    five = [rec.get(f"{PUBLISHED}null_multirocket_seed{s}", "record.json")["result"]["auc"]["paired"] for s in (20, 21, 22, 23, 24)]
+    num.add("PubNullMrh", auc(float(np.mean(five))))
+    num.add("PubNullAgr", auc(rec.get(f"{PUBLISHED}null_agrebi_seed20", "record.json")["result"]["auc"]["logit"]))
+    num.add("PubTinySize", "0.005")
+    num.add("PubChoiceMargin", f"{0.005:.3f}")  # CHOICE_MARGIN of detector_study.py, a test compares them
+    gaps = [published_mean(rec, "agrebi_absolute_norm_long", "joint:logit", s) - published_mean(rec, LONG, "joint:logit", s) for s in groups]
+    if min(gaps) <= 0:
+        raise ValueError("the text says that the first run of the longer Agrebi GRU scores higher in every group")
+    num.add("PubLongRunGap", auc(max(gaps)))
+    return "\n".join(lines) + "\n"
+
+
+DAY2 = "2026-12-24_day2_"
+
+
+def second_day_table(rec: Records, num: Numbers) -> str:
+    """The claims of the joint and the shape study on 15 November 2023, beside the first test day."""
+    day = {1: (JOINT_RUN, "2026-12-22_vessel_intervals_joint_{}_{}"),
+           2: ({k: DAY2 + k.lower() for k in JOINT_RUN}, DAY2 + "intervals_{}_{}")}
+    signs, lines = {}, []
+
+    def cell(d, key, group, score):
+        return np.asarray(rec.result(day[d][0][key])[JOINT_GROUPS[group][0]]["2"][score])
+
+    def diff(d, key, group, quantity, a, b):
+        source = day[d][1].format(key.lower(), JOINT_GROUPS[group][1])
+        x = rec.get(source, "intervals.json")["result"]["auc_differences"][quantity]["vessels"]
+        return combine(x, cell(d, key, group, a) - cell(d, key, group, b))
+
+    def sign(d):
+        return "+" if d[1] > 0 else "-" if d[2] < 0 else "0"
+    rules = [n for n in rec.result(day[2][0]["Cnn"])["score_names"] if n.startswith("rule:")]
+    best = {(d, g): max(rules, key=lambda n: cell(d, "Cnn", g, n).mean()) for d in day for g in ("Held", "Abrupt", "New")}  # noqa: B023
+    for label, prefix, key, tag in JOINT_DETECTORS:
+        cells = []
+        for g in ("Held", "Abrupt", "New"):
+            for d in day:
+                lead = diff(d, key, g, f"{prefix}E - best rule per draw", prefix + "E", best[d, g])
+                shape = diff(d, key, g, f"{prefix}C - {prefix}B2", prefix + "C", prefix + "B2")
+                signs[d, tag, g] = (sign(lead), sign(shape))
+                if d == 2:
+                    num.add(f"DayTwo{g}{tag}JointMinusRule", span(*lead))
+                    num.add(f"DayTwo{g}{tag}SmoothMinusAbrupt", span(*shape))
+            cells += [auc(cell(2, key, g, prefix + "E").mean()), span(*lead)]
+        lines.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    lines.append("\\midrule\nBest untrained rule & " + " & ".join(f"{auc(cell(2, 'Cnn', g, best[2, g]).mean())} & " for g in ("Held", "Abrupt", "New")) + "\\\\")
+    lines.append("\\midrule\n\\multicolumn{7}{l}{\\emph{Smooth minus abrupt training}} \\\\")
+    for label, prefix, key, tag in JOINT_DETECTORS:
+        lines.append(f"{label} & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{num.items[f'DayTwo{g}{tag}SmoothMinusAbrupt']}}}" for g in ("Held", "Abrupt", "New")) + " \\\\")
+    nets = ("Cnn", "Gru", "Transformer")
+    want = {(2, "Tree", "Held"): ("+", "+"), (2, "Tree", "Abrupt"): ("+", "-"), (2, "Tree", "New"): ("+", "-"),
+            (2, "Logit", "Held"): ("-", "+"), (2, "Logit", "Abrupt"): ("0", "-"), (2, "Logit", "New"): ("+", "-")}
+    want |= {(2, n, "Held"): ("+", "-" if n == "Transformer" else "+") for n in nets} | {(2, n, "Abrupt"): ("0", "-") for n in nets} | {(2, n, "New"): ("+", "-") for n in nets}
+    wrong = {k: (signs[k], v) for k, v in want.items() if signs[k] != v}
+    if wrong:
+        raise ValueError(f"the text on the second test day no longer holds: {wrong}")
+    first = rec.result(JOINT_RUN["Cnn"])["config"]
+    second = rec.result(day[2][0]["Cnn"])["config"]
+    if second["seeds"] != first["seeds"] or second["n_val"] != first["n_val"]:
+        raise ValueError("the two test days used other seeds or sizes")
+    num.add("DayTwoWindows", f"{second['new_vessel_windows']:,}")
+    num.add("DayTwoNewRule", auc(cell(2, "Cnn", "New", best[2, "New"]).mean()))
+    num.add("DayTwoAbruptCnnJoint", auc(cell(2, "Cnn", "Abrupt", "E").mean()))
+    checks = rec.get(DAY2 + "validity", "validity.json")
+    marks, null = list(checks["heldout_mean"].values()), list(checks["null_control"].values())
+    num.add("DayTwoMarkRange", f"{min(marks):.3f} to {max(marks):.3f}")
+    num.add("DayTwoNullRange", f"{min(null):.3f} to {max(null):.3f}")
+    if not all(0.48 <= v <= 0.52 for v in marks + null):
+        raise ValueError("a validity check fails on the second test day")
+    pool = rec.get(DAY2 + "windows", "pool.json")
+    if pool["windows_kept"] != second["new_vessel_windows"]:
+        raise ValueError("the second test day was scored on another set of windows")
+    num.add("DayTwoVessels", f"{pool['vessels_kept']:,}")
+    num.add("DayTwoAbruptRule", auc(cell(2, "Cnn", "Abrupt", best[2, "Abrupt"]).mean()))
+    num.add("DayTwoTreeSmoothFound", pct(float(np.mean(rec.result(day[2][0]["Cnn"])["tpr_unseen"]["TREE_C"]))))
+    return "\n".join(lines) + "\n"
+
+
+DAY2_FORMS = (("MultiRocket-Hydra, joint", "multirocket_motion", "joint:paired"), ("MultiRocket-Hydra, smooth", "multirocket_motion", "smooth:paired"),
+              ("MultiRocket-Hydra, abrupt", "multirocket_motion", "abrupt:paired"),
+              ("Agrebi GRU, joint", "agrebi_absolute_norm", "joint:logit"), ("Agrebi GRU, smooth", "agrebi_absolute_norm", "smooth:logit"),
+              ("Agrebi GRU, abrupt", "agrebi_absolute_norm", "abrupt:logit"),
+              ("Agrebi GRU, longer training, joint", "agrebi_absolute_norm_long", "joint:logit"),
+              ("Agrebi GRU, longer training, smooth", "agrebi_absolute_norm_long", "smooth:logit"),
+              ("Agrebi GRU, longer training, abrupt", "agrebi_absolute_norm_long", "abrupt:logit"),
+              ("OmniAnomaly, mean step", "omni_motion", "genuine:mean"), ("Isolation forest, 15 rules", "forest_default", "genuine:rules"))
+DAY2_READINGS = {"multirocket_motion": "multirocket", "agrebi_absolute_norm": "agrebi", "agrebi_absolute_norm_long": "agrebi_long",
+                 "omni_motion": "one_class", "forest_default": "one_class"}
+
+
+def second_day_published(rec: Records, num: Numbers) -> str:
+    """The main forms of the published detectors on the second test day, with their difference from the best rule."""
+    lines, verdict = [], {}
+    first = {f: rec.get(("2026-12-24_detector_" if f + "_arms" == LONG else PUBLISHED) + (LONG if f + "_arms" == LONG else f), "detector.json") for f in DAY2_READINGS}
+    for label, form, score in DAY2_FORMS:
+        r = rec.get(DAY2 + form, "detector.json")
+        if [{a: n[a].get("best_validation_loss") for a in n} for n in r["result"]["notes"]] != [
+                {a: n[a].get("best_validation_loss") for a in n} for n in first[form]["result"]["notes"]]:
+            raise ValueError(f"{form} was not trained as on the first test day")
+        con = rec.get(f"{DAY2}readings_{DAY2_READINGS[form]}", "readings.json")["result"][form.replace("_", " ", 1)]["groups"]
+        cells = []
+        for g, (short, shapes) in PUBLISHED_GROUPS.items():
+            c = con[short]["contrasts"][f"{score} - best rule"]
+            verdict[form, score, g] = c["verdict"]
+            cells += [auc(float(np.mean([r["result"]["auc"][s][score] for s in shapes]))), span(c["seeds"]["mean"], c["vessels"]["low"], c["vessels"]["high"])]
+            other = score.replace("joint", "smooth") + " - " + score.replace("joint", "abrupt")
+            if score.startswith("joint"):
+                verdict[form, "shape", g] = con[short]["contrasts"][other]["verdict"]
+                verdict[form, "ours", g] = con[short]["contrasts"][f"{score} - best of ours"]["verdict"]
+        lines.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    second_day_verdicts(verdict)
+    return "\n".join(lines) + "\n"
+
+
+def second_day_verdicts(verdict: dict) -> None:
+    """Stop when a statement of the text on the published detectors of the second day fails."""
+    def row(form, score):
+        return tuple(verdict[form, score, g] for g in PUBLISHED_GROUPS)
+    none = "no clear difference"
+    want = {("multirocket_motion", "joint:paired"): ("trails", "leads", "leads"), ("agrebi_absolute_norm", "joint:logit"): (none,) * 3,
+            ("agrebi_absolute_norm_long", "joint:logit"): ("leads",) * 3, ("omni_motion", "genuine:mean"): ("trails",) * 3,
+            ("forest_default", "genuine:rules"): ("trails",) * 3}
+    want |= {(f, "shape"): ("leads", "trails", "trails") for f in ("multirocket_motion", "agrebi_absolute_norm", "agrebi_absolute_norm_long")}
+    wrong = {k: row(*k) for k, v in want.items() if row(*k) != v}
+    if wrong or any(v == "leads" for (_, s, _), v in verdict.items() if s == "ours"):
+        raise ValueError(f"the text on the published detectors of the second day no longer holds: {wrong}")
+
+
 def mix_table(rec: Records, num: Numbers) -> str:
     """Kinds of vessels in the development windows and in the strict test set, by vessel and by window."""
     r = rec.get("2026-12-23_vessel_mix", "mix.json")["result"]
@@ -1339,7 +1578,11 @@ def build(runs: Path) -> dict[str, str]:
     files["tab_shift.tex"] = stats_numbers(rec, num)
     review_numbers(rec, num)
     num.add("StrictSpeedLineRule", auc(float(np.mean(rec.result(STUDY["Strict"])["unseen_by_budget"]["2"]["rule:speed_line_residual"]))))
-    files["tab_main.tex"] = joint_table(rec, num)
+    ours, rule_row = joint_table(rec, num).split("\\midrule\n")
+    files["tab_main.tex"] = f"{ours}\\midrule\n{published_rows(rec, num)}\\midrule\n{rule_row}"
+    files["tab_day_two.tex"] = second_day_table(rec, num)
+    files["tab_published_day_two.tex"] = second_day_published(rec, num)
+    files["tab_published.tex"] = published_table(rec, num)
     files["tab_hwang.tex"] = published_audit(rec, num)
     files["tab_matched.tex"] = matched_table(rec, num)
     files["tab_strict.tex"] = strict_table(rec, num)

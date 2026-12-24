@@ -103,7 +103,8 @@ def test_joint_table_repeats_the_joint_runs():
     assert [r.split(" & ")[0] for r in rows[:5]] == ["Boosted trees", "Logistic regression", "CNN", "GRU", "Transformer"]
     assert all(r.count("\\textbf") == 3 and r.count(" & ") == 9 for r in rows[:5]) and rows[5] == "\\midrule"
     assert rows[0].split(" & ")[3] == "0.716" and rows[0].split(" & ")[2] == "\\textbf{0.759}"
-    assert rows[6].count("\\multicolumn{3}{c}") == 3
+    assert [r.split(" & ")[0] for r in rows[6:9]] == ["MultiRocket-Hydra", "GRU of Agrebi et al.", "\\midrule"] and len(rows) == 10
+    assert rows[9].startswith("Best untrained rule") and rows[9].count("\\multicolumn{3}{c}") == 3
     # the interval of a difference is centred on the mean of the seeds and is at least as wide as the seed interval
     d = np.subtract(held["TREE_E"], held["rule:distinct_speeds"])
     point, low, high = (float(x.replace("$+$", "+").replace("$-$", "-").strip("(),"))
@@ -280,3 +281,46 @@ def test_event_numbers_name_the_detectors_that_respond():
     study = json.loads((RUNS / "2026-12-22_event_study_v2a" / "study.json").read_text())["result"]["scores"]
     assert study["TREE_B"]["responds"] and study["TREE_D"]["responds"]
     assert items["EventTreeMixNormal"] == f"{100 * study['TREE_D']['control4']:.1f}\\%"
+
+
+def test_published_detector_tables_and_their_guards():
+    rec, num = A.Records(RUNS), A.Numbers()
+    main, forms = A.published_rows(rec, num), A.published_table(rec, num)
+    merged = json.loads((RUNS / "2026-12-23_detector_multirocket_motion/detector.json").read_text())["result"]
+    want = np.mean([merged["auc"][f]["joint:paired"] for f in A.HELD_OUT])
+    assert num.items["PubHeldMrhJoint"] == f"{want:.3f}" and f"{want:.3f}" in main and f"{want:.3f}" in forms
+    assert main.count("\\\\") == 2 and all(row.count("&") == 9 for row in main.splitlines())
+    rows = [r for r in forms.splitlines() if "multicolumn" not in r and "addlinespace" not in r]
+    assert len(rows) == 24 and all(r.count("&") == 8 for r in rows)
+    changed = rec.get("2026-12-23_detector_readings_multirocket", "readings.json")
+    changed["result"]["multirocket motion"]["groups"]["smooth"]["contrasts"]["joint:paired - best rule"]["verdict"] = "leads"
+    with pytest.raises(ValueError, match="against the best rule no longer holds"):
+        A.published_rows(rec, A.Numbers())
+
+
+def test_second_day_table_and_its_guard():
+    rec, num = A.Records(RUNS), A.Numbers()
+    table = A.second_day_table(rec, num)
+    run = json.loads((RUNS / "2026-12-24_day2_cnn/metrics.json").read_text())["result"]
+    joint, rules = run["unseen_by_budget"]["2"]["TREE_E"], {n: v for n, v in run["unseen_by_budget"]["2"].items() if n.startswith("rule:")}
+    best = max(rules, key=lambda n: np.mean(rules[n]))
+    assert table.startswith(f"Boosted trees & {np.mean(joint):.3f} & ")
+    assert num.items["DayTwoHeldTreeJointMinusRule"].startswith(A.signed(np.mean(joint) - np.mean(rules[best])))
+    assert num.items["DayTwoWindows"] == "3,236" and num.items["DayTwoAbruptCnnJointMinusRule"].count("$-$") == 1
+    rec.get("2026-12-24_day2_intervals_cnn_abrupt", "intervals.json")["result"]["auc_differences"]["E - best rule per draw"]["vessels"]["high"] = 0.013
+    rec.get("2026-12-24_day2_intervals_cnn_abrupt", "intervals.json")["result"]["auc_differences"]["E - best rule per draw"]["vessels"]["low"] = 0.011
+    rec.result("2026-12-24_day2_cnn")["abrupt_by_budget"]["2"]["E"] = [np.mean(run["abrupt_by_budget"]["2"]["E"])] * 5
+    with pytest.raises(ValueError):
+        A.second_day_table(rec, A.Numbers())
+
+
+def test_published_detectors_on_the_second_day_and_their_guard():
+    rec = A.Records(RUNS)
+    rows = A.second_day_published(rec, A.Numbers()).splitlines()
+    merged = json.loads((RUNS / "2026-12-24_day2_multirocket_motion/detector.json").read_text())["result"]
+    assert len(rows) == 11 and all(r.count(" & ") == 6 for r in rows)
+    assert rows[0].startswith(f"MultiRocket-Hydra, joint & {np.mean([merged['auc'][f]['joint:paired'] for f in A.HELD_OUT]):.3f} & ")
+    res = rec.get("2026-12-24_day2_readings_multirocket", "readings.json")["result"]["multirocket motion"]["groups"]
+    res["abrupt"]["contrasts"]["joint:paired - best rule"]["verdict"] = "trails"
+    with pytest.raises(ValueError, match="second day no longer holds"):
+        A.second_day_published(rec, A.Numbers())

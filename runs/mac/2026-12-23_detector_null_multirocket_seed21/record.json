@@ -1,0 +1,87 @@
+{
+ "command": "null",
+ "args": {
+  "detector": "multirocket",
+  "variant": "motion",
+  "seed": 21,
+  "n_train": 8000,
+  "n_val": 2048,
+  "epochs": null,
+  "threads": 10,
+  "caches": [
+   "data/physbench/ais_2023_01_01_T64.npz",
+   "data/physbench/ais_2023_01_02_T64.npz",
+   "data/physbench/ais_2023_04_01_T64.npz",
+   "data/physbench/ais_2023_07_15_T64.npz"
+  ],
+  "test_caches": [
+   "data/physbench/ais_2023_10_01_strict_T64.npz"
+  ],
+  "choices": "runs/mac/2026-12-23_detector_choices/choices.json",
+  "out": "runs/mac/2026-12-23_detector_null_multirocket_seed21",
+  "arms": null,
+  "role": "main"
+ },
+ "cache_sha256": {},
+ "env": {
+  "python": "3.12.13",
+  "torch": "2.12.1",
+  "numpy": "2.5.1",
+  "threads": 10,
+  "aeon": "1.7.0",
+  "scikit-learn": "1.9.1",
+  "numba": "0.68.1",
+  "llvmlite": "0.50.0",
+  "scipy": "1.18.0"
+ },
+ "wall_seconds": 436.2,
+ "result": {
+  "auc": {
+   "paired": 0.5192453861236572,
+   "published": 0.5107059478759766
+  },
+  "notes": {
+   "features": 52800,
+   "alpha": {
+    "published": 1000.0,
+    "paired": 63095.7344480193
+   },
+   "at_the_end_of_the_list": {
+    "published": true,
+    "paired": false
+   },
+   "errors": {
+    "published": [
+     6.590804320555907,
+     6.5904604873836,
+     6.588865729428423,
+     6.58148871790514,
+     6.547780811183329,
+     6.401914375747538,
+     5.889785341393995,
+     4.846896591183216,
+     3.8420421115813252,
+     3.0952864082591116
+    ],
+    "paired": [
+     28.71589256056677,
+     28.71303158413973,
+     28.701648175887172,
+     28.656430307499125,
+     28.477988656987982,
+     27.791596367413533,
+     25.388029721970703,
+     19.07166412233834,
+     9.920184182815296,
+     3.691382869483108,
+     1.5037449612249603,
+     1.0598969072791657,
+     1.0026493709499356,
+     0.9975744093165463,
+     0.9980496045850978,
+     0.9989301221130668
+    ]
+   }
+  }
+ }
+}
